@@ -9,9 +9,10 @@ if TYPE_CHECKING:
 class OfficeSupplies(Base):
     __tablename__ = "OfficeSupplies"
 
-    non_medical_consumable_id: Mapped[int] = mapped_column(ForeignKey("NonMedicalConsumable.non_medical_consumable_id"), primary_key=True)
+    office_supplies_id: Mapped[int] = mapped_column(primary_key=True)
+    non_medical_consumable_id: Mapped[int] = mapped_column(ForeignKey("NonMedicalConsumable.non_medical_consumable_id"))
     office_supplies_name: Mapped[str] = mapped_column(String(250), nullable=False)
     description: Mapped[str] = mapped_column(String(250), nullable=True)
     quantity: Mapped[int] = mapped_column(Integer, nullable=False)
 
-    non_medical_consumable: Mapped["NonMedicalConsumable"] = relationship("NonMedicalConsumable", back_populates="electronic_device")
+    non_medical_consumable: Mapped["NonMedicalConsumable"] = relationship("NonMedicalConsumable", back_populates="office_supplieses")

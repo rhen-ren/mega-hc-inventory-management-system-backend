@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from src.models.batch_model import Batch
     from src.models.vaccine_model import Vaccine
-    from src.models.medecine_model import Medecine
+    from src.models.medicine_model import Medicine
     from src.models.medical_supplies_model import MedicalSupplies
 
 class MedicalConsumable(Base):
@@ -22,6 +22,6 @@ class MedicalConsumable(Base):
 
     batch: Mapped["Batch"] = relationship("Batch", back_populates="medical_consumables")
     vaccine: Mapped["Vaccine"] = relationship("Vaccine", back_populates="medical_consumable")
-    medecine: Mapped["Medecine"] = relationship("Medecine", back_populates="medical_consumable")
+    medicine: Mapped["Medicine"] = relationship("Medicine", back_populates="medical_consumable")
     #hindi talga madamii
     medical_supplies: Mapped["MedicalSupplies"] = relationship("MedicalSupplies", back_populates="medical_consumable")

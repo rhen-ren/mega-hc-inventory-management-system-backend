@@ -19,7 +19,8 @@ class NonMedicalConsumable(Base):
     batch_id: Mapped[int] = mapped_column(ForeignKey("Batch.batch_id"))
 
     batch: Mapped["Batch"] = relationship("Batch", back_populates="non_medical_consumables")
-    furniture: Mapped["Furniture"] = relationship("Furniture", back_populates="non_medical_consumable")
-    medical_equipment: Mapped["MedicalEquipment"] = relationship("MedicalEquipment", back_populates="non_medical_consumable")
-    electronic_device: Mapped["ElectronicDevice"] = relationship("ElectronicDevice", back_populates="non_medical_consumable")
-    office_supplies: Mapped["OfficeSupplies"] = relationship("OfficeSupplies", back_populates="non_medical_consumable")
+    furnitures: Mapped[list["Furniture"]] = relationship("Furniture", back_populates="non_medical_consumable")
+    medical_equipments: Mapped[list["MedicalEquipment"]] = relationship("MedicalEquipment", back_populates="non_medical_consumable")
+    electronic_devices: Mapped[list["ElectronicDevice"]] = relationship("ElectronicDevice", back_populates="non_medical_consumable")
+    #madamiii
+    office_supplieses: Mapped[list["OfficeSupplies"]] = relationship("OfficeSupplies", back_populates="non_medical_consumable")
