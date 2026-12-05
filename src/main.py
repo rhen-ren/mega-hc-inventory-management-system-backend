@@ -1,10 +1,21 @@
 from fastapi import FastAPI
 from src.db import Base, engine
 from src.models import *
+from src.routers import role_router, user_router
+from starlette.middleware.sessions import SessionMiddleware
+from fastapi.middleware.cors import CORSMiddleware
+import os
 import uvicorn
 
 app = FastAPI()
-# app.include_router()
+app.add_middleware(
+    SessionMiddleware, secret_key=os.getenv("SECRET_KEY"), max_age=3600, same_site="none", https_only=True
+)
+app.add_middleware(
+    CORSMiddleware, allow_origins=["https://reqbin.com"], allow_credentials=True, allow_methods=["*"], allow_headers=["*"]
+)
+app.include_router(role_router.router)
+app.include_router(user_router.router)
 
 #creates the databasekimikimi
 Base.metadata.create_all(bind=engine)
