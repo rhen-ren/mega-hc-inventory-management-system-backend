@@ -1,9 +1,19 @@
 from sqlalchemy.orm import Session
+from sqlalchemy import select
 from fastapi.exceptions import HTTPException
 from src.schemas.supplier_schema import SupplierCreate, SupplierResponse
 from src.models.supplier_model import Supplier
 
-def create_supplier(data: SupplierCreate, db: Session):
+def get_suppliers(db: Session) -> list[SupplierResponse]:
+    suppliers: list[Supplier] = db.execute(select(Supplier)).scalars().all()
+    return [SupplierResponse.model_validate(supplier) for supplier in suppliers]
+
+def get_supplier(supplier_id: int, db: Session) -> SupplierResponse:
+    supplier = db.get(Supplier, supplier_id)
+
+    return SupplierResponse.model_validate(supplier)
+
+def create_supplier(data: SupplierCreate, db: Session) -> SupplierResponse:
     new_supplier: Supplier = Supplier(
         business_name = data.business_name,
         business_address = data.business_address,
