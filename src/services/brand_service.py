@@ -9,6 +9,11 @@ def get_brands(db: Session) -> list[BrandResponse]:
 
     return [BrandResponse.model_validate(brand) for brand in brands]
 
+def get_brand(brand_id: int, db: Session) -> BrandResponse:
+    brand = db.get(Brand, brand_id)
+
+    return BrandResponse.model_validate(brand)
+
 def create_brand(data: BrandCreate, db: Session) -> BrandResponse:
     brand: Brand = Brand(
         manufacturer_id = data.manufacturer_id,
