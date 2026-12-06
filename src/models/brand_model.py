@@ -15,4 +15,4 @@ class Brand(Base):
     manufacturer_id: Mapped[int] = mapped_column(ForeignKey("Manufacturer.manufacturer_id"), nullable=False)
 
     manufacturer: Mapped["Manufacturer"] = relationship("Manufacturer", back_populates="brands")
-    supplier_brands: Mapped[list["SupplierBrand"]] = relationship("SupplierBrand", back_populates="brand")
+    supplier_brands: Mapped[list["SupplierBrand"]] = relationship("SupplierBrand", back_populates="brand", foreign_keys="SupplierBrand.brand_id")
