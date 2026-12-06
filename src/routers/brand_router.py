@@ -12,9 +12,11 @@ def get_brands(db: Session = Depends(get_db)) -> list[BrandResponse]:
 
     return brands
 
-# @router.get()
-# def get_brand(brand_id: int, db: Session):
-#     pass
+@router.get("/{brand_id}", response_model=BrandResponse, dependencies=[Depends(get_current_user)])
+def get_brand(brand_id: int, db: Session) -> BrandResponse:
+    brand: BrandResponse = brand_service.get_brand(brand_id, db)
+
+    return brand
 
 @router.post("/", response_model=BrandResponse, dependencies=[Depends(get_current_user)])
 def create_brand(data: BrandCreate, db: Session = Depends(get_db)):
