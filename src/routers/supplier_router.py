@@ -1,5 +1,4 @@
-from fastapi import APIRouter, Request, Depends
-from fastapi.exceptions import HTTPException
+from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 from src.services import supplier_service
 from src.dependency import get_db, get_current_user
@@ -20,3 +19,4 @@ def get_supplier(supplier_id: int, db: Session = Depends(get_db)):
 def create_supplier(data: SupplierCreate, db: Session = Depends(get_db)) -> SupplierResponse:
         new_supplier: SupplierResponse = supplier_service.create_supplier(data, db)
         return new_supplier
+
