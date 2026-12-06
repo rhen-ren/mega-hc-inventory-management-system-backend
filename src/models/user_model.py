@@ -24,4 +24,4 @@ class User(Base):
     role_id: Mapped[int] = mapped_column(ForeignKey("Role.role_id"), nullable=False)
 
     role: Mapped["Role"] = relationship("Role", back_populates="users")
-    histories: Mapped[list["History"]] = relationship("History", back_populates="user")
+    histories: Mapped[list["History"]] = relationship("History", back_populates="user", foreign_keys="History.user_id")
