@@ -8,7 +8,7 @@ from .user_model import User
 from .medical_consumable_model import MedicalConsumable
 from .supplier_brand_model import SupplierBrand
 from .vaccine_model import Vaccine
-from .medecine_model import Medecine
+from .medicine_model import Medicine
 from .medical_supplies_model import MedicalSupplies
 from .non_medical_consumable_model import NonMedicalConsumable
 from .furniture_model import Furniture
