@@ -12,7 +12,7 @@ class Vaccine(Base):
 
     medical_consumable_id: Mapped[int] = mapped_column(ForeignKey("MedicalConsumable.medical_consumable_id"), primary_key=True)
     vaccine_name: Mapped[str] = mapped_column(String(250), nullable=False)
-    dosage: Mapped[str] = mapped_column(String(250), nullable=False)
+    doses_per_vial: Mapped[str] = mapped_column(String(250), nullable=False)
     dosage_form: Mapped[str] = mapped_column(String(250), nullable=False)
     target_disease: Mapped[str] = mapped_column(String(250), nullable=True)
     storage_condition: Mapped[str] = mapped_column(String(250), nullable=True)
