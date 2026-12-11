@@ -6,7 +6,7 @@ from src.services import manufacturer_service
 
 router = APIRouter(prefix="/manufacturers", tags=["Manufacturer"])
 
-@router.get("/count", response_model=ManufacturerCount)
+@router.get("/count", response_model=ManufacturerCount, dependencies=[Depends(get_current_user)])
 def get_manufacturers_count(db: Session = Depends(get_db)) -> ManufacturerCount:
     count: ManufacturerCount = manufacturer_service.get_manufacturers_count(db)
 

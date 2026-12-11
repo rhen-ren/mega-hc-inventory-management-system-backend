@@ -1,11 +1,17 @@
 from sqlalchemy.orm import Session
-from sqlalchemy import select
-from src.schemas.brand_schema import BrandResponse, BrandCreate
+from sqlalchemy import select, func
+from src.schemas.brand_schema import BrandResponse, BrandCreate, BrandCount
 from src.models.brand_model import Brand
 
+def get_brands_count(db: Session) -> BrandCount:
+    manufacturers_count = db.execute(select(func.count()).select_from(Brand)).scalars().one()
 
-def get_brands(db: Session) -> list[BrandResponse]:
-    brands: list[Brand] = db.execute(select(Brand)).scalars().all()
+
+    return BrandCount(count=manufacturers_count)
+
+def get_brands(page: int, limit: int, db: Session) -> list[BrandResponse]:
+    offset = (page - 1) * limit
+    brands: list[Brand] = db.execute(select(Brand).offset(offset).limit(limit)).scalars().all()
 
     return [BrandResponse.model_validate(brand) for brand in brands]
 
@@ -26,3 +32,22 @@ def create_brand(data: BrandCreate, db: Session) -> BrandResponse:
 
 
     return BrandResponse.model_validate(brand)
+
+def update_brand(brand_id: int, data: BrandCreate, db: Session):
+    current_brand = db.get(Brand, brand_id)
+
+    current_brand.brand_name = data.brand_name
+    current_brand.manufacturer_id = data.manufacturer_id
+
+    db.commit()
+    db.refresh(current_brand)
+
+    return BrandResponse.model_validate(current_brand)
+
+def delete_brand(brand_id: int, db: Session) -> dict:
+    current_brand = db.get(Brand, brand_id)
+
+    db.delete(current_brand)
+    db.commit()
+
+    return {"message" : "Deleted"}
