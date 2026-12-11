@@ -4,7 +4,7 @@ const account =
     password: "hello"
   };
 
-  host = "/"
+host = "/"
 async function authentication(){
   var email = document.getElementById("email").value;
   var pass = document.getElementById("pass").value;
@@ -34,8 +34,9 @@ async function authentication(){
 
 
   if (response.ok) {
-    sessionStorage.setItem("user_id", result.user_id);
-    sessionStorage.setItem("user_name", result.first_name);
+    console.log(result);
+    sessionStorage.setItem("user_first_name", result.first_name);
+    sessionStorage.setItem("user_role", result.role.role);
 
     window.location.href = "../dashboard/dashboard.html";
 

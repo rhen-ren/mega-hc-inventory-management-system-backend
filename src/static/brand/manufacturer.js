@@ -196,6 +196,18 @@ function goBack() {
 }
 
 function init() {
+  const firstName = sessionStorage.getItem("user_first_name") ?? "";
+  const userRole = sessionStorage.getItem("user_role") ?? "";
+
+  for (const el of document.getElementsByClassName("account-name")) {
+    el.textContent = firstName;
+  }
+
+  for (const el of document.getElementsByClassName("role-info")) {
+    el.textContent = userRole;
+  }
+
+
   if (document.querySelector("table")) {
     renderManufacturers();
   }
