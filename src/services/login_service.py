@@ -3,14 +3,17 @@ from sqlalchemy import select
 from fastapi.exceptions import HTTPException
 from pwdlib import PasswordHash
 from src.models.user_model import User
+from src.schemas.user_schema import UserLoginResponse
 
-def login_user(username: str, password: str, db: Session):
+def login_user(username: str, password: str, db: Session) -> UserLoginResponse:
     password_hash = PasswordHash.recommended()
 
     user: User = db.execute(select(User).where(User.first_name == username)).scalars().first()
 
+    if not user:
+        raise HTTPException(401)
     password_hash.verify(password, user.hashed_password)
     if not password_hash:
         raise HTTPException(500)
 
-    return user
+    return UserLoginResponse.model_validate(user)
