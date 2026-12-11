@@ -5,6 +5,8 @@
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <script src="brand.js"></script>
+        <script src="brands_create.js"></script>
+        <!-- <script src="manufacturer.js"></script> -->
          <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;800&display=swap" rel="stylesheet">
     </head>
     <body>
@@ -60,7 +62,7 @@
                                 <label>BRAND ID: </label>
                             </div>
                             <div class="gfieldcol2">
-                                <input disabled type="text">
+                                <input disabled type="text" id="create_brand_id_input">
                             </div>
                         </div>
                         <div class="fieldcol2">
@@ -68,7 +70,7 @@
                                 <label>BRAND NAME: </label>
                             </div>
                             <div class="gfieldcol2">
-                                <input type="text">
+                                <input type="text" id="create_brand_name_input">
                             </div>
                         </div>
                     </div>
@@ -86,8 +88,8 @@
                                 <label>MANUFACTURER: </label>
                             </div>
                             <div class="gfieldcol2">
-                                <select>
-                                    <option>Sample</option>
+                                <select id="create_brands_manufacturers_select">
+                                    <option></option>
                                 </select>
                             </div>
                         </div>
@@ -97,7 +99,7 @@
                 </div>
                 <div class="buttons">
                     <button class="cancel" onclick="goBack()">CANCEL</button>
-                    <button class="submit" onclick="openSubmit()">SUBMIT</button>
+                    <button class="submit" onclick="create_brands()">SUBMIT</button>
                 </div>
             </div>
         </div>

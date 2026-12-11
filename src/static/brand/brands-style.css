@@ -302,6 +302,11 @@ option{
 
 .manufacturer_table
 {
-    max-height: 80%;
+    height: 80%;
+    overflow-y: auto;
+}
+.brand_table
+{
+    height: 80%;
     overflow-y: auto;
 }

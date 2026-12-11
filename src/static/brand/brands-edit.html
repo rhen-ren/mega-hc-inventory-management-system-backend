@@ -5,6 +5,8 @@
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <script src="brand.js" defer></script>
+        <script src="brand_edit.js"></script>
+        <script src="brands_create.js"></script>
         <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;800&display=swap" rel="stylesheet">
     </head>
     <body>
@@ -60,7 +62,7 @@
                                 <label>BRAND ID: </label>
                             </div>
                             <div class="gfieldcol2">
-                                <input type="text" id="brand_id" disabled>
+                                <input type="text" id="edit_brand_id_input" disabled>
                             </div>
                         </div>
                         <div class="fieldcol2">
@@ -68,7 +70,7 @@
                                 <label>BRAND NAME: </label>
                             </div>
                             <div class="gfieldcol2">
-                                <input type="text" id="brand_name">
+                                <input type="text" id="edit_brand_name_input">
                             </div>
                         </div>
                     </div>
@@ -87,9 +89,8 @@
                                 <label>MANUFACTURER: </label>
                             </div>
                             <div class="gfieldcol2">
-                                <select id="brand_name">
-                                    <option>test</option>
-                                    <option>test</option>
+                                <select id="edit_manufacture_name_input">
+                                    <option></option>
                                 </select>
                             </div>
                         </div>
@@ -99,7 +100,7 @@
                 </div>
                 <div class="buttons">
                     <button class="cancel" onclick="backToDetails()">CANCEL</button>
-                    <button class="submit" type="button">SAVE</button>
+                    <button class="submit" onclick="updateBrand()"type="button">SAVE</button>
                 </div>
             </div>
         </div>

@@ -71,20 +71,6 @@ async function renderManufacturers() {
     table.deleteRow(1);
   }
 
-  //creates the page buttons
-  number_of_manufacturers = await get_manufacturers_count();
-  const pages = document.getElementById("pages");
-
-  const total_pages = Math.ceil(number_of_manufacturers / item_per_page);
-
-  pages.innerHTML = "";
-
-  for (let i = 1; i <= total_pages; i++) {
-    pages.innerHTML += `
-        <button id="manufacuter_page_id: ${i}" class="${i === current_page ? 'active' : ''}" ${i === current_page ? 'disabled' : ''} onclick="change_page(${i})">${i}</button>
-    `;
-  }
-
   // calls the server
   // returns nya yung mga manufacturers
   manufacturers = await get_manufacturers(current_page, item_per_page);
@@ -99,6 +85,20 @@ async function renderManufacturers() {
         <td><a href="manufacturer-details.html?id=${m.manufacturer_id}">DETAILS</a></td>
         <td><a href="#" onclick="deleteManufacturer(${m.manufacturer_id})">DELETE</a></td>
       </tr>
+    `;
+  }
+
+  //creates the page buttons
+  number_of_manufacturers = await get_manufacturers_count();
+  const pages = document.getElementById("pages");
+
+  const total_pages = Math.ceil(number_of_manufacturers / item_per_page);
+
+  pages.innerHTML = "";
+
+  for (let i = 1; i <= total_pages; i++) {
+    pages.innerHTML += `
+        <button id="manufacuter_page_id: ${i}" class="${i === current_page ? 'active' : ''}" ${i === current_page ? 'disabled' : ''} onclick="change_page(${i})">${i}</button>
     `;
   }
 }

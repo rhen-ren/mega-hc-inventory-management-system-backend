@@ -6,6 +6,7 @@
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;800&display=swap" rel="stylesheet">
         <script src="brand.js" defer></script>
+        <script src="brand_edit.js"></script>
     </head>
     <body>
         <div class="con">
@@ -59,14 +60,27 @@
                         <button class="action" onclick="createBrand()">Add a Brand</button>
                     </div>
                 </div>
-                <table>
-                    <tr>
-                        <th>BRAND ID</th>
-                        <th>BRAND NAME</th>
-                        <th>MANUFACTURER</th>
-                    </tr>
-                </table>
-                <div class="pages">
+
+                <div class="brand_table">
+                    <table>
+                        <colgroup>
+                            <col style="width: 20%">
+                            <col style="width: 20%">
+                            <col style="width: 20%">
+                            <col style="width: 20%">
+                            <col style="width: 20%;">
+                        </colgroup>
+                        <tr>
+                            <th>BRAND ID</th>
+                            <th>BRAND NAME</th>
+                            <th>MANUFACTURER</th>
+                        </tr>
+                
+    
+                    </table>
+                </div>
+
+                <div class="pages" id="pages">
                     <!-- <button>1</button>
                     <button>2</button>
                     <button>3</button>
