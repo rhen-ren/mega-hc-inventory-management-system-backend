@@ -1,2 +1,17 @@
+[project]
+[project]
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi[standard]>=0.165.0",
+    "sqlalchemy>=2.1.0",
+    "pydantic[email]>=2.14.0",
+    "pydantic-settings>=2.16.0",
+    "python-dotenv>=1.2.0",
+    "pwdlib[argon2]>=0.4.0",
+]
+
+[tool.fastapi]
+entrypoint = "main:app"
 [tool.fastapi]
 entrypoint = "src.main:app"
