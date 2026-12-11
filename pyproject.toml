@@ -12,6 +12,4 @@ dependencies = [
 ]
 
 [tool.fastapi]
-entrypoint = "main:app"
-[tool.fastapi]
 entrypoint = "src.main:app"
