@@ -16,15 +16,17 @@ app.add_middleware(
     CORSMiddleware, allow_origins=["http://127.0.0.1:3000"], allow_credentials=True, allow_methods=["*"], allow_headers=["*"]
 )
 
-app.mount(
-    "/static", StaticFiles(directory="D:/Web/Cloned/SunValley"), name="static"
-)
+
 
 app.include_router(role_router.router)
 app.include_router(user_router.router)
 app.include_router(supplier_router.router)
 app.include_router(brand_router.router)
 app.include_router(manufacturer_router.router)
+
+app.mount(
+    "/static", StaticFiles(directory="src/static"), name="static"
+)
 
 #creates the databasekimikimi
 Base.metadata.create_all(bind=engine)
