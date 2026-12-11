@@ -1,17 +1,30 @@
-import webview
+import threading
 import requests
+import webview
 
-window = webview.create_window('SunValleyMegaHC', 'http://127.0.0.1:8000/static/login/login.html')
+URL = "https://mega-hc-inventory-management-system-backend.fastapicloud.dev/static/login/login.html"
+
+window = webview.create_window("SunValleyMegaHC", URL)
 
 
-def test_connection():
+def check_connection():
     try:
-        response = requests.get("http://127.0.0.1:8000/static/login/login.html", timeout=3)
+        response = requests.get(URL, timeout=6)
         response.raise_for_status()
-    except requests.exceptions.ConnectionError:
-        result = window.create_confirmation_dialog("Connection Error", "Cant connect to the server!\nMake sure the server is running; Then restart the app")
-        if result:
-            window.load_url("http://127.0.0.1:8000/static/login/login.html")
+    except requests.exceptions.RequestException:
+        retry = window.create_confirmation_dialog(
+            "Connection Error",
+            "Can't connect to the server!\nClick OK to retry or Cancel to close.",
+        )
+        if retry:
+            window.load_url(URL)
+        else:
             window.destroy()
-webview.start(test_connection)
 
+
+def on_start():
+    window.maximize()
+    threading.Thread(target=check_connection, daemon=True).start()
+
+
+webview.start(on_start)
