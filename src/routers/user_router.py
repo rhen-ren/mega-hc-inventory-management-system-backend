@@ -5,20 +5,19 @@ from src.dependency import get_db, get_current_user
 from src.services import login_service
 from src.services import user_service
 
-from src.schemas.user_schema import UserResponse
+from src.schemas.user_schema import UserResponse, UserLoginResponse
 
 router = APIRouter(prefix="/users", tags=["Users"])
 
-@router.post("/login")
-def user_login(request: Request, username: str = Body(), password: str = Body(), db: Session = Depends(get_db)) -> dict:
+@router.post("/login", response_model=UserLoginResponse)
+def user_login(request: Request, username: str = Body(), password: str = Body(), db: Session = Depends(get_db)) -> UserLoginResponse:
 
     user = login_service.login_user(username, password, db)
     if user:
         request.session["user_id"] = user.user_id
 
-    return{
-        "message":"Succesfully logged in"
-    }
+    return user
+
 
 @router.post("/logout")
 def user_logout(request: Request) -> dict:

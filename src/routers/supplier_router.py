@@ -15,8 +15,12 @@ def get_suppliers(db: Session = Depends(get_db)) -> list[SupplierResponse]:
 def get_supplier(supplier_id: int, db: Session = Depends(get_db)):
     return supplier_service.get_supplier(supplier_id, db)
 
-@router.post("/", dependencies=[Depends(get_current_user)], response_model=SupplierResponse)
+# @router.post("/", dependencies=[Depends(get_current_user)], response_model=SupplierResponse)
+# def create_supplier(data: SupplierCreate, db: Session = Depends(get_db)) -> SupplierResponse:
+#         new_supplier: SupplierResponse = supplier_service.create_supplier(data, db)
+#         return new_supplier
+
+@router.post("/", response_model=SupplierResponse)
 def create_supplier(data: SupplierCreate, db: Session = Depends(get_db)) -> SupplierResponse:
         new_supplier: SupplierResponse = supplier_service.create_supplier(data, db)
         return new_supplier
-
