@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link rel="stylesheet" href="suppliers-style.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <script src="suppliers.js" defer></script>
+        <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;800&display=swap" rel="stylesheet">
+    </head>
+    <body>
+        <div class="con">
+            <div class="col1">
+                <div class="ims-logo">
+                    <img src="../src/svmhc-ims.png" width="70%" height="90%">
+                </div>
+                <button>
+                    MEDICAL CONSUMABLES
+                </button>
+                <button>
+                    NON MEDICAL CONSUMABLES
+                </button>
+                <button onclick="openSuppliers()" class="chosenOne">
+                    SUPPLIER
+                </button>
+                <button onclick="openBrand()">
+                    BRANDS
+                </button>
+                <button>
+                    INVENTORY REPORTS
+                </button>
+                <button>
+                    HISTORY
+                </button>
+
+                <div class="profile">
+                    <div class="prof-info">
+                        <div class="pic">
+                            <img src="../src/prof-icon.jpg.png" width="60%" height="40%">
+                        </div>
+                        <div class="info">
+                            <p class="account-name">Bae Suzy</p>
+                            <p class="role-info">Inventory Personnel</p>
+                        </div>
+                    </div>
+                    <div class="prof-button">
+                        <button class="prof-but">VIEW PROFILE</button>
+                        <button class="prof-but">LOG-OUT</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col2">
+                <h1>SUPPLIER DETAILS</h1>
+                <h4>SUPPLIER ID: <span id="supplier_id"></span></h4>
+
+                <h3>I. BUSINESS INFORMATION</h3>
+                <hr>
+                <div class="fieldparent">
+                    <div class="c1">
+                        <div class="fieldcol1">
+                            <div class="gfieldcol1">
+                                <label>BUSINESS NAME: </label>
+                            </div>
+                            <div class="gfieldcol2">
+                                <p class="detail" id="business_name"></p>
+                            </div>
+                        </div>
+                        <div class="fieldcol2">
+                            <div class="gfieldcol1">
+                                <label>BUSINESS ADDRESS: </label>
+                            </div>
+                            <div class="gfieldcol2">
+                                <p class="detail" id="business_address"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="c2">
+                        <div class="fieldcol1">
+                            <div class="gfieldcol1">
+                                <label>BUSINESS EMAIL: </label>
+                            </div>
+                            <div class="gfieldcol2">
+                                <p class="detail" id="business_email"></p>
+                            </div>
+                        </div>
+                        <div class="fieldcol2">
+                            <div class="gfieldcol1">
+                                <label>BUSINESS CONTACT NO.: </label>
+                            </div>
+                            <div class="gfieldcol2">
+                                <p class="detail" id="business_contact_number"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>II. REPRESENTATIVE INFORMATION</h3>
+                <hr>
+                <div class="fieldparent">
+                    <div class="c1">
+                        <div class="fieldcol1">
+                            <div class="gfieldcol1">
+                                <label>FIRST NAME: </label>
+                            </div>
+                            <div class="gfieldcol2">
+                                <p class="detail" id="representative_first_name"></p>
+                            </div>
+                        </div>
+                        <div class="fieldcol2">
+                            <div class="gfieldcol1">
+                                <label>MIDDLE NAME: </label>
+                            </div>
+                            <div class="gfieldcol2">
+                                <p class="detail" id="representative_second_name"></p>
+                            </div>
+                        </div>
+                        <div class="fieldcol2">
+                            <div class="gfieldcol1">
+                                <label>EMAIL: </label>
+                            </div>
+                            <div class="gfieldcol2">
+                                <p class="detail" id="representative_email"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="c2">
+                        <div class="fieldcol1">
+                            <div class="gfieldcol1">
+                                <label>LAST NAME: </label>
+                            </div>
+                            <div class="gfieldcol2">
+                                <p class="detail" id="representative_last_name"></p>
+                            </div>
+                        </div>
+                        <div class="fieldcol2">
+                            <div class="gfieldcol1">
+                                <label>SUFFIX: </label>
+                            </div>
+                            <div class="gfieldcol2">
+                                <p class="detail" id="representative_suffix"></p>
+                            </div>
+                        </div>
+                        <div class="fieldcol2">
+                            <div class="gfieldcol1">
+                                <label>CONTACT NO.: </label>
+                            </div>
+                            <div class="gfieldcol2">
+                                <p class="detail" id="representative_contact_number"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>III. BRAND INFORMATION</h3>
+                <hr>
+                <div class="fieldparent">
+                    <div class="c1">
+                        <div class="fieldcol1">
+                            <div class="gfieldcol1">
+                                <label>BRAND: </label>
+                            </div>
+                            <div class="gfieldcol2">
+                                <p class="detail" id="brand_name"></p>
+                            </div>
+                        </div>
+                        <div class="fieldcol2">
+                            <div class="gfieldcol1">
+                                <label>STATUS: </label>
+                            </div>
+                            <div class="gfieldcol2">
+                                <p class="detail" id="status"></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="c2">
+                    </div>
+                </div>
+                <div class="buttons">
+                    <button class="cancel" onclick="goBack()">BACK</button>
+                    <button class="submit" onclick="toEdit()">EDIT</button>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

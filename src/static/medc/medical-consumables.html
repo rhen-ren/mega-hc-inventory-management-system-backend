@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link rel="stylesheet" href="medical-consumables.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+         <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;800&display=swap" rel="stylesheet">
+         <script src="medical-consumables.js"></script>
+    </head>
+    <body>
+        <div class="con">
+            <div class="col1">
+                <div class="ims-logo">
+                    <img src="../src/svmhc-ims.png" width="70%" height="90%">
+                </div>
+                <button onclick="openMedicalConsumables()" class="chosenOne">
+                    MEDICAL CONSUMABLES
+                </button>
+                <button>
+                    NON MEDICAL CONSUMABLES
+                </button>
+                <button>
+                    SUPPLIER
+                </button>
+                <button>
+                    BRANDS
+                </button>
+                <button>
+                    INVENTORY REPORTS
+                </button>
+                <button>
+                    HISTORY
+                </button>
+
+                <div class="profile">
+                    <div class="prof-info">
+                        <div class="pic">
+                            <img src="../src/prof-icon.jpg.png" width="60%" height="40%">
+                        </div>
+                        <div class="info">
+                            <p class="account-name">Bae Suzy</p>
+                            <p class="role-info">Inventory Personnel</p>
+                        </div>
+                    </div>
+                    <div class="prof-button">
+                        <button class="prof-but">VIEW PROFILE</button>
+                        <button class="prof-but">LOG-OUT</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col2">
+                <h1>MEDICAL CONSUMABLES</h1>
+                <div class="medc-options">
+                    <div class="options" onclick="medicine()">
+                        <div class="img-con" >
+                            <img src="../src/medicine.png" width="80%">
+                        </div>
+                        <p class="opt-title">MEDICINE</p>
+                    </div>
+                    <div class="options" onclick="vaccine()">
+                        <div class="img-con">
+                            <img src="../src/vaccine.png" width="80%">
+                        </div>
+                        <p class="opt-title">VACCINE</p>
+                    </div>
+                    <div class="options">
+                        <div class="img-con" onclick="medicalsupplies()">
+                            <img src="../src/medsupply.png" width="80%">
+                        </div>
+                        <p class="opt-title">MEDICAL SUPPLY</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

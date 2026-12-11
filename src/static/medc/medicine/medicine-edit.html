@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link rel="stylesheet" href="medicine-style.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <script src="medicine.js" defer></script>
+        <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;800&display=swap" rel="stylesheet">
+    </head>
+    <body>
+        <div class="con">
+            <div class="col1">
+                <div class="ims-logo">
+                    <img src="../../src/svmhc-ims.png" width="70%" height="90%">
+                </div>
+                <button onclick="openMedicalConsumables()" class="chosenOne">
+                    MEDICAL CONSUMABLES
+                </button>
+                <button>
+                    NON MEDICAL CONSUMABLES
+                </button>
+                <button onclick="openSuppliers()">
+                    SUPPLIER
+                </button>
+                <button onclick="openBrand()">
+                    BRANDS
+                </button>
+                <button>
+                    INVENTORY REPORTS
+                </button>
+                <button>
+                    HISTORY
+                </button>
+
+                <div class="profile">
+                    <div class="prof-info">
+                        <div class="pic">
+                            <img src="../../src/prof-icon.jpg.png" width="60%" height="40%">
+                        </div>
+                        <div class="info">
+                            <p class="account-name">Bae Suzy</p>
+                            <p class="role-info">Inventory Personnel</p>
+                        </div>
+                    </div>
+                    <div class="prof-button">
+                        <button class="prof-but">VIEW PROFILE</button>
+                        <button class="prof-but">LOG-OUT</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col2">
+                <h1>EDIT MEDICINE INFORMATION</h1>
+
+                <h3>I. BATCH INFORMATION</h3>
+                <hr>
+                <div class="fieldparent">
+                    <div class="c1">
+                        <div class="fieldcol1">
+                            <div class="gfieldcol1">
+                                <label>BATCH ID: </label>
+                            </div>
+                            <div class="gfieldcol2">
+                                <input disabled type="text" id="batch_id">
+                            </div>
+                        </div>
+                        <div class="fieldcol2">
+                            <div class="gfieldcol1">
+                                <label>SUPPLIER: </label>
+                            </div>
+                            <div class="gfieldcol2">
+                                <select id="supplier_id">
+                                    <option>test</option>
+                                    <option>test</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="c2">
+                    
+                    </div>
+                </div>
+
+                <h3>II. MEDICINE INFORMATION</h3>
+                <hr>
+                <div class="fieldparent">
+                    <div class="c1">
+                        <div class="fieldcol1">
+                            <div class="gfieldcol1">
+                                <label>MEDICINE NAME: </label>
+                            </div>
+                            <div class="gfieldcol2">
+                                <input disabled type="text" id="medicine_name">
+                            </div>
+                        </div>
+                        <div class="fieldcol2">
+                            <div class="gfieldcol1">
+                                <label>DOSAGE STRENGTH: </label>
+                            </div>
+                            <div class="gfieldcol2">
+                                <input disabled type="text" id="dosage_strength">
+                            </div>
+                        </div>
+                        <div class="fieldcol2">
+                            <div class="gfieldcol1">
+                                <label>FORM: </label>
+                            </div>
+                            <div class="gfieldcol2">
+                                <select id="form">
+                                    <option>Tablet</option>
+                                    <option>Capsule</option>
+                                    <option>Lozenges</option>
+                                    <option>Powders</option>
+                                    <option>Dissolving Tablets</option>
+                                    <option>Sprays</option>
+                                    <option>Injected</option>
+                                    <option>Topical</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="fieldcol2">
+                            <div class="gfieldcol1">
+                                <label>QUANTITY: </label>
+                            </div>
+                            <div class="gfieldcol2">
+                                <input type="number" id="quantity">
+                            </div>
+                        </div>
+                        <div class="fieldcol2">
+                            <div class="gfieldcol1">
+                                <label>EXPIRATION DATE: </label>
+                            </div>
+                            <div class="gfieldcol2">
+                                <input type="text" id="expiration_date">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="c2">
+                    </div>
+                </div>
+                <div class="buttons">
+                    <button class="cancel" onclick="backToDetails()">CANCEL</button>
+                    <button class="submit" type="button">SAVE</button>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

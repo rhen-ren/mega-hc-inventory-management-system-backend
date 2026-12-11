@@ -1,0 +1,139 @@
+* {
+    box-sizing: border-box;
+    font-family: "Roboto", sans-serif;
+    font-weight: 800;
+    color: white;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: url(../src/SVMHC-Bg.jpg) no-repeat center / cover;
+}
+
+.main {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.par {
+    display: flex;
+    background-color: #005828;
+    width: 70%;
+    max-width: 1100px;
+    min-height: 55vh;
+    padding: 2%;
+}
+
+.chil {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    padding: 0 2%;
+}
+
+.info {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+}
+
+.grandchild1 { 
+    flex: 1; 
+}
+
+.grandchild1 img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.grandchild2 {
+    flex: 2;
+    text-align: center;
+}
+
+h1 {
+    margin: 0;
+}
+
+.ims {
+    text-align: center;
+    letter-spacing: 3px;
+    font-size: 20px;
+    margin: 0;
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    max-width: 380px;
+}
+
+.forflex {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.f1 {
+    flex: 1;
+}
+
+.f2 {
+    flex: 2;
+    min-width: 0;
+}
+
+input {
+    color: #005828;
+    font-size: 12px;
+    padding: 6px 10px;
+    border: none;
+    border-radius: 4px;
+    background: white;
+    border: 2px solid #f7c515;
+}
+
+button {
+    align-self: flex-end;
+    padding: 10px 40px;
+    border: 2px solid #f7c515;
+    border-radius: 4px;
+    background: #f7c515;
+    cursor: pointer;
+    font-size: 15px;
+    letter-spacing: 2px;
+    width: 67%;
+    color: black;
+
+}
+
+.f1{
+    text-align: right;
+}
+.mobile {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .main { display: none; }
+    .mobile {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        padding: 20px;
+        text-align: center;
+        background: #005828;
+    }
+}

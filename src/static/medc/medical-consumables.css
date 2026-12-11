@@ -1,0 +1,131 @@
+* {
+    font-family: "Roboto", sans-serif;
+    font-weight: 800;
+    color: white;
+}
+
+body{
+    margin: 0;
+}
+.con{
+    display: flex;
+    height: 100vh;
+}
+
+.col1{
+    padding-top: 2%;
+    flex: 2;
+    background-color: #005828;
+    
+}
+
+.col2{
+    flex: 8;
+    padding: 2%;
+}
+
+.ims-logo{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-bottom: 5%;
+}
+
+button{
+    width: 100%;
+    margin-top: 10%;
+    background-color: #005828;
+    border: none;
+    font-size: 13px;
+    padding-top: 2%;
+    padding-bottom: 2%;
+}
+
+button:hover{
+    width: 100%;
+    margin-top: 10%;
+    background-color: #f7c515;
+    color: black;
+    border: none;
+    font-size: 13px
+}
+
+.profile{
+    padding-left: 10%;
+    padding-right: 10%;
+    padding-top: 25%;
+
+}
+.prof-info{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.pic{
+    flex: 4;
+    display: flex;
+    justify-content: right;
+}
+.info{
+    flex: 6;
+}
+.pic{
+    justify-content: center;
+}
+.account-name, .role-info{
+    font-size: 12px;
+}
+
+.account-name{
+    text-transform: uppercase;
+}
+
+.prof-button{
+    display: flex;
+}
+
+h1{
+    color:#005828;
+    text-align: center;
+}
+
+.medc-options{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 5%;
+    gap: 5%;
+}
+.options{
+    background-color: #005828;
+    color: white;
+    flex: 1;   
+    padding: 3%;
+    border-radius: 40px;
+}
+
+.img-con{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.opt-title{
+    text-align: center;
+    font-size: 25px;
+    letter-spacing: 2px;
+}
+
+.options:hover{
+    background-color: #987a0f;
+    color: white;
+    flex: 1;   
+    padding: 3%;
+    border-radius: 40px;
+}
+
+.chosenOne{
+    background-color: #f7c515;
+    color: black;
+}

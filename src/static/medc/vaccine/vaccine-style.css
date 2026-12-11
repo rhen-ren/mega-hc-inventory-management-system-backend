@@ -1,0 +1,348 @@
+* {
+    font-family: "Roboto", sans-serif;
+    font-weight: 800;
+    color: white;
+}
+
+body{
+    margin: 0;
+}
+.con{
+    display: flex;
+    height: 100vh;
+}
+
+.col1{
+    padding-top: 2%;
+    flex: 2;
+    background-color: #005828;
+    
+}
+
+.col2{
+    flex: 8;
+    padding: 2%;
+}
+
+.ims-logo{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-bottom: 5%;
+}
+
+button{
+    width: 100%;
+    margin-top: 10%;
+    background-color: #005828;
+    border: none;
+    font-size: 13px;
+    padding-top: 2%;
+    padding-bottom: 2%;
+}
+
+button:hover{
+    width: 100%;
+    margin-top: 10%;
+    background-color: #f7c515;
+    color: black;
+    border: none;
+    font-size: 13px
+}
+
+.profile{
+    padding-left: 10%;
+    padding-right: 10%;
+    padding-top: 25%;
+
+}
+.prof-info{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.pic{
+    flex: 4;
+    display: flex;
+    justify-content: center;
+}
+.info{
+    flex: 6;
+}
+.account-name, .role-info{
+    font-size: 12px;
+}
+
+.account-name{
+    text-transform: uppercase;
+}
+
+.prof-button{
+    display: flex;
+}
+
+h1, h3, h4, label{
+    color:#005828;
+}
+
+h4{
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+h4 span{
+    color: #005828;
+}
+
+
+.header{
+    display: flex;
+}
+.head1, .head2{
+    flex: 1;
+    display: flex;
+}
+
+.head2{
+    justify-content: right;
+    align-items: center;
+    gap: 2%
+}
+.action{
+    margin-top: 0;
+    margin-bottom: 0;
+    width: 25%
+}
+
+.action:hover{
+    margin-top: 0;
+    margin-bottom: 0;
+    width: 25%
+}
+
+th, td{
+    color:#005828;
+    padding-bottom: 1%;
+}
+
+table{
+    width: 100%;
+    margin-top: 4%;
+    border-spacing: 0vh 20px;
+}
+
+a{
+    color: white;
+    padding: 5%;
+    padding-left: 10%;
+    padding-right: 10%;
+    text-decoration: none;
+    background-color: #005828;
+
+}
+
+a:hover{
+    color: black;
+    padding: 5%;
+    padding-left: 10%;
+    padding-right: 10%;
+    text-decoration: none;
+    background-color: #f7c515;
+
+}
+
+td{
+    text-align: center;
+    font-size: 14px;
+    border-bottom: 2px solid black;
+}
+.pages{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1%
+}
+.pages button{
+    width: 3%;
+    padding: 1%;
+}
+
+h3{
+    margin-bottom: 0;
+    margin-top: 3%;
+    font-size: 16px;
+}
+
+hr{
+    width: 60%;
+    height: 4px;
+    margin-left: 0;
+    border: none;
+    background-color: #005828;
+}
+
+label{
+    font-size: 14px;
+}
+
+input, select{
+    width: 85%;
+    height: 26px;
+    box-sizing: border-box;
+    border: 1px solid #005828;
+    border-radius: 6px;
+    color: #005828;
+    font-size: 14px;
+    font-weight: 400;
+}
+
+.detail{
+    margin: 0;
+    height: 26px;
+    line-height: 26px;
+    font-size: 14px;
+    font-weight: 400;
+    color: #005828;
+}
+
+.fieldparent{
+    display: flex;
+}
+
+.fieldcol1{
+    flex: 1;
+    display: flex;
+    margin-bottom: 1%;
+}
+
+.fieldcol2{
+    flex: 1;
+    display: flex;
+    margin-bottom: 1%;
+}
+.gfieldcol1, .gfieldcol2{
+    flex: 1;
+}
+
+.gfieldcol1{
+    text-align: right;
+    padding-right: 3%;
+}
+
+.c1, .c2{
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+
+}
+
+.c2{
+    padding-left: 5%;
+}
+
+.buttons{
+    display: flex;
+    justify-content: right;
+    gap: 2%;
+    margin-top: -5%;
+}
+
+.cancel, .submit{
+    width: 15%;
+    padding-top: 1%;
+    padding-bottom: 1%;
+    border: 2px solid #005828;
+    font-size: 14px;
+}
+
+.cancel{
+    background-color: white;
+    color:#005828;
+    border: 2px solid #005828;
+    width: 15%;
+    font-size: 13px;
+}
+.submit{
+    background-color: #005828;
+    color:white;
+    border: 2px solid #005828;
+    width: 15%;
+    font-size: 13px;
+}
+.cancel:hover, .submit:hover{
+    background-color: #f7c515;
+    color: black;
+    border: 2px solid #005828;
+    width: 15%;
+    font-size: 13px;
+}
+
+h6{
+    COLOR: #005828
+}
+
+.chosenOne{
+    background-color: #f7c515;
+    color: black;
+}
+
+option{
+    color:#005828
+}
+
+.out-gui-bg{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.out-gui-box{
+    background-color: white;
+    border: 2px solid #005828;
+    border-radius: 6px;
+    padding: 2%;
+    width: 30%;
+}
+
+.out-gui-box h3{
+    margin-top: 0;
+}
+
+.out-gui-box p{
+    color: #005828;
+    font-size: 14px;
+    font-weight: 400;
+    margin: 6px 0;
+}
+
+.out-gui-box input{
+    width: 100%;
+    margin-top: 6px;
+}
+
+.out-gui-error{
+    color: red !important;
+    font-size: 12px !important;
+    min-height: 16px;
+}
+
+.out-gui-buttons{
+    display: flex;
+    gap: 4%;
+}
+
+.out-gui-buttons button, .out-gui-buttons button:hover{
+    width: 100%;
+    margin-top: 0;
+}
+
+select{
+    color:#005828;
+}
