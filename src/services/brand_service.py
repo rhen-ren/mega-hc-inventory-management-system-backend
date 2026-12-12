@@ -2,6 +2,7 @@ from sqlalchemy.orm import Session
 from sqlalchemy import select, func
 from src.schemas.brand_schema import BrandResponse, BrandCreate, BrandCount
 from src.models.brand_model import Brand
+from fastapi.exceptions import HTTPException
 
 def get_brands_count(db: Session) -> BrandCount:
     manufacturers_count = db.execute(select(func.count()).select_from(Brand)).scalars().one()
@@ -46,6 +47,9 @@ def update_brand(brand_id: int, data: BrandCreate, db: Session):
 
 def delete_brand(brand_id: int, db: Session) -> dict:
     current_brand = db.get(Brand, brand_id)
+
+    if current_brand.supplier_brands:
+        raise HTTPException(409)
 
     db.delete(current_brand)
     db.commit()

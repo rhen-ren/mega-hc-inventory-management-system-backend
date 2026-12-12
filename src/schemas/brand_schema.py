@@ -8,7 +8,7 @@ class BrandCount(BaseModel):
 
 class BrandCreate(BaseModel):
     manufacturer_id: int
-    brand_name: str = Field(min_length=1)
+    brand_name: str
 
     model_config = ConfigDict(from_attributes=True)
 
