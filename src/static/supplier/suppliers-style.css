@@ -157,16 +157,25 @@ td{
     font-size: 14px;
     border-bottom: 2px solid black;
 }
-.pages{
+.pages {
     display: flex;
     justify-content: center;
     align-items: center;
+    flex-wrap: wrap;
     gap: 1%;
-    height: 20px;
+    height: 50px;
+
 }
-.pages button{
+
+.pages button {
     width: 3%;
     padding: 1%;
+    margin-top: 0;
+}
+
+.pages button.active {
+    background-color: #f7c515;
+
 }
 
 h3{
@@ -286,4 +295,12 @@ h6{
 .chosenOne{
     background-color: #f7c515;
     color: black;
+}
+
+option {
+    color: #005828;
+}
+.suppliers_table {
+    height: 80%;
+    overflow-y: auto;
 }

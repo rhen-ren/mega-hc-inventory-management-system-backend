@@ -5,8 +5,8 @@
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;800&display=swap" rel="stylesheet">
-        <script src="suppliers.js"></script>
-        <script src="supplier_create.js"></script>
+        <script src="suppliers.js" defer></script>
+        <script src="supplier_create.js" defer></script>
     </head>
     <body>
         <div class="con">
@@ -39,8 +39,8 @@
                             <img src="../src/prof-icon.jpg.png" width="60%" height="40%">
                         </div>
                         <div class="info">
-                            <p class="account-name">Bae Suzy</p>
-                            <p class="role-info">Inventory Personnel</p>
+                            <p class="account-name"></p>
+                            <p class="role-info"></p>
                         </div>
                     </div>
                     <div class="prof-button">
@@ -161,8 +161,8 @@
                                 <label>BRAND: </label>
                             </div>
                             <div class="gfieldcol2">
-                                <select id="brand_name">
-                                    <option>Sample</option>
+                                <select id="supplier_brand_name_select">
+                                    <option></option>
                                 </select>
                             </div>
                         </div>
@@ -171,8 +171,10 @@
                                 <label>STATUS: </label>
                             </div>
                             <div class="gfieldcol2">
-                                <select id="status">
-                                    <option>Sample</option>
+                                <select id="supplier_create_status_select">
+                                    <option></option>
+                                    <option>Active</option>
+                                    <option>Inactive</option>
                                 </select>
                             </div>
                         </div>

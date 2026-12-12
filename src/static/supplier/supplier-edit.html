@@ -5,6 +5,7 @@
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <script src="suppliers.js" defer></script>
+        <script src="supplier_edit.js" defer></script>
         <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;800&display=swap" rel="stylesheet">
     </head>
     <body>
@@ -38,8 +39,8 @@
                             <img src="../src/prof-icon.jpg.png" width="60%" height="40%">
                         </div>
                         <div class="info">
-                            <p class="account-name">Bae Suzy</p>
-                            <p class="role-info">Inventory Personnel</p>
+                            <p class="account-name"></p>
+                            <p class="role-info"></p>
                         </div>
                     </div>
                     <div class="prof-button">
@@ -50,7 +51,7 @@
             </div>
             <div class="col2">
                 <h1>EDIT SUPPLIER</h1>
-                <h4>SUPPLIER ID: <span id="supplier_id"></span></h4>
+                <h4>SUPPLIER ID: <span id="edit_supplier_id"></span></h4>
 
                 <h3>I. BUSINESS INFORMATION</h3>
                 <hr>
@@ -61,7 +62,7 @@
                                 <label>BUSINESS NAME: </label>
                             </div>
                             <div class="gfieldcol2">
-                                <input type="text" id="business_name">
+                                <input type="text" id="supplier_edit_business_name_input">
                             </div>
                         </div>
                         <div class="fieldcol2">
@@ -69,7 +70,7 @@
                                 <label>BUSINESS ADDRESS: </label>
                             </div>
                             <div class="gfieldcol2">
-                                <input type="text" id="business_address">
+                                <input type="text" id="supplier_edit_business_address_input">
                             </div>
                         </div>
                     </div>
@@ -80,7 +81,7 @@
                                 <label>BUSINESS EMAIL: </label>
                             </div>
                             <div class="gfieldcol2">
-                                <input type="text" id="business_email">
+                                <input type="text" id="supplier_edit_business_email_input">
                             </div>
                         </div>
                         <div class="fieldcol2">
@@ -88,7 +89,7 @@
                                 <label>BUSINESS CONTACT NO.: </label>
                             </div>
                             <div class="gfieldcol2">
-                                <input type="text" id="business_contact_number">
+                                <input type="text" id="supplier_edit_business_contact_number_input">
                             </div>
                         </div>
                     </div>
@@ -103,7 +104,7 @@
                                 <label>FIRST NAME: </label>
                             </div>
                             <div class="gfieldcol2">
-                                <input type="text" id="representative_first_name">
+                                <input type="text" id="supplier_edit_representative_first_name_input">
                             </div>
                         </div>
                         <div class="fieldcol2">
@@ -111,7 +112,7 @@
                                 <label>MIDDLE NAME: </label>
                             </div>
                             <div class="gfieldcol2">
-                                <input type="text" id="representative_second_name">
+                                <input type="text" id="supplier_edit_representative_second_name_input">
                             </div>
                         </div>
                         <div class="fieldcol2">
@@ -119,7 +120,7 @@
                                 <label>EMAIL: </label>
                             </div>
                             <div class="gfieldcol2">
-                                <input type="text" id="representative_email">
+                                <input type="text" id="supplier_edit_representative_email_input">
                             </div>
                         </div>
                     </div>
@@ -130,7 +131,7 @@
                                 <label>LAST NAME: </label>
                             </div>
                             <div class="gfieldcol2">
-                                <input type="text" id="representative_last_name">
+                                <input type="text" id="supplier_edit_representative_last_name_input">
                             </div>
                         </div>
                         <div class="fieldcol2">
@@ -138,7 +139,7 @@
                                 <label>SUFFIX: </label>
                             </div>
                             <div class="gfieldcol2">
-                                <input type="text" id="representative_suffix">
+                                <input type="text" id="supplier_edit_representative_suffix_input">
                             </div>
                         </div>
                         <div class="fieldcol2">
@@ -146,7 +147,7 @@
                                 <label>CONTACT NO.: </label>
                             </div>
                             <div class="gfieldcol2">
-                                <input type="text" id="representative_contact_number">
+                                <input type="text" id="supplier_edit_representative_contact_number_input">
                             </div>
                         </div>
                     </div>
@@ -161,9 +162,8 @@
                                 <label>BRAND: </label>
                             </div>
                             <div class="gfieldcol2">
-                                <select id="brand_name">
-                                    <option value="biogesic">biogesic</option>
-                                    <option value="ritemed">ritemed</option>
+                                <select id="supplier_edit_brand_name_select">
+                                    <option></option>
                                 </select>
                             </div>
                         </div>
@@ -172,9 +172,10 @@
                                 <label>STATUS: </label>
                             </div>
                             <div class="gfieldcol2">
-                                <select id="status">
-                                    <option value="active">active</option>
-                                    <option value="inactive">inactive</option>
+                                <select id="supplier_edit_status_select">
+                                    <option></option>
+                                    <option>Active</option>
+                                    <option>Inactive</option>
                                 </select>
                             </div>
                         </div>
@@ -184,7 +185,7 @@
                 </div>
                 <div class="buttons">
                     <button class="cancel" onclick="backToDetails()">CANCEL</button>
-                    <button class="submit" type="button">SAVE</button>
+                    <button class="submit" type="button" onclick="updateSupplier()">SAVE</button>
                 </div>
             </div>
         </div>

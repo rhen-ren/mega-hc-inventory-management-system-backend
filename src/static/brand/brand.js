@@ -226,7 +226,10 @@ async function deleteBrand(brand_id) {
       renderBrands();
     }
     // TODO: wont delete brands if connected to supplier
-
+    else
+    {
+      alert("Brands with existing suppliers cannot be deleted");
+    }
 
 
   }

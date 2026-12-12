@@ -6,6 +6,7 @@
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;800&display=swap" rel="stylesheet">
         <script src="suppliers.js" defer></script>
+        <script src="supplier_edit.js" defer></script>
     </head>
     <body>
         <div class="con">
@@ -38,8 +39,8 @@
                             <img src="../src/prof-icon.jpg.png" width="60%" height="40%">
                         </div>
                         <div class="info">
-                            <p class="account-name">Bae Suzy</p>
-                            <p class="role-info">Inventory Personnel</p>
+                            <p class="account-name"></p>
+                            <p class="role-info"></p>
                         </div>
                     </div>
                     <div class="prof-button">
@@ -58,19 +59,29 @@
                         <button class="action" onclick="createSupplier()">Add a Supplier</button>
                     </div>
                 </div>
-                <table>
-                    <tr>
-                        <th>SUPPLIER ID</th>
-                        <th>BUSINESS NAME</th>
-                        <th>REPRESENTATIVE NAME</th>
-                        <th>BRAND NAME</th>
-                    </tr>
-                </table>
-                <div class="pages">
-                    <button>1</button>
+                <div class="suppliers_table">
+                    <table >
+                        <colgroup>
+                            <col style="width: 20%">
+                            <col style="width: 20%">
+                            <col style="width: 20%">
+                            <col style="width: 20%">
+                            <col style="width: 10%;">
+                            <col style="width: 10%;">
+                        </colgroup>
+                        <tr>
+                            <th>SUPPLIER ID</th>
+                            <th>BUSINESS NAME</th>
+                            <th>REPRESENTATIVE NAME</th>
+                            <th>BRAND NAME</th>
+                        </tr>
+                    </table>
+                </div>
+                <div class="pages" id="pages">
+                    <!-- <button>1</button>
                     <button>2</button>
                     <button>3</button>
-                    <button>4</button>
+                    <button>4</button> -->
                 </div>
             </div>
         </div>
