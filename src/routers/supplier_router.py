@@ -13,8 +13,8 @@ def get_brands_count(db: Session = Depends(get_db)) -> SupplierCount:
     return count
 
 @router.get("/", response_model=list[SupplierResponse], dependencies=[Depends(get_current_user)])
-def get_suppliers(db: Session = Depends(get_db)) -> list[SupplierResponse]:
-    suppliers: list[SupplierResponse] = supplier_service.get_suppliers(db)
+def get_suppliers(page:int, limit:int, db: Session = Depends(get_db)) -> list[SupplierResponse]:
+    suppliers: list[SupplierResponse] = supplier_service.get_suppliers(page, limit, db)
     return suppliers
 
 @router.get("/{supplier_id}/{brand_name}", dependencies=[Depends(get_current_user)])

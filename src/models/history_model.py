@@ -1,5 +1,5 @@
 from sqlalchemy.orm import mapped_column, Mapped, relationship
-from sqlalchemy import ForeignKey, String, DateTime, func
+from sqlalchemy import ForeignKey, String, DateTime, func, Integer
 from src.db import Base
 from datetime import datetime
 
@@ -17,6 +17,7 @@ class History(Base):
     user_id: Mapped[int] = mapped_column(ForeignKey("User.user_id"), nullable=False)
     batch_id: Mapped[int] = mapped_column(ForeignKey("Batch.batch_id"), nullable=True)
 
+    quantity: Mapped[int] = mapped_column(Integer, nullable=False)
     batch: Mapped["Batch"] = relationship("Batch", back_populates="histories", foreign_keys=[batch_id])
     user: Mapped["User"] = relationship("User", back_populates="histories", foreign_keys=[user_id])
 

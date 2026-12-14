@@ -7,12 +7,13 @@ from src.models.supplier_brand_model import SupplierBrand
 from src.models.brand_model import Brand
 
 def get_supplier_brands_count(db: Session) -> SupplierCount:
-    supplier_brand_count = db.execute(select(func.count()).select_from(SupplierBrand).where(SupplierBrand.status=="Active")).scalars().one()
+    supplier_brand_count = db.execute(select(func.count()).select_from(SupplierBrand)).scalars().one()
 
     return SupplierCount(count=supplier_brand_count)
 
-def get_suppliers(db: Session) -> list[SupplierResponse]:
-    suppliers: list[Supplier] = db.execute(select(Supplier)).scalars().all()
+def get_suppliers(page:int, limit: int, db: Session) -> list[SupplierResponse]:
+    offset = (page - 1)*limit
+    suppliers: list[Supplier] = db.execute(select(Supplier).offset(offset).limit(limit)).scalars().all()
     return [SupplierResponse.model_validate(supplier) for supplier in suppliers]
 
 def get_supplier(supplier_id: int, brand_name: str, db: Session) -> SupplierResponse:
@@ -59,7 +60,7 @@ def update_supplier(supplier_id: int, brand_id: int, data: SupplierCreate,  db: 
     current_supplier: Supplier = db.get(Supplier, supplier_id)
     
 
-    for key, value in data.model_dump().items():
+    for key, value in data.model_dump(exclude_unset=True).items():
         setattr(current_supplier, key, value)
 
     db.flush()
