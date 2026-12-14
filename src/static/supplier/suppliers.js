@@ -121,10 +121,11 @@ async function renderSuppliers() {
   }
 
   //creates the page buttons
-  number_of_brands = await get_suppliers_count();
+  number_of_suppliers = await get_suppliers_count();
+
   const pages = document.getElementById("pages");
 
-  const total_pages = Math.ceil(number_of_brands / item_per_page);
+  const total_pages = Math.ceil(number_of_suppliers / item_per_page);
 
   pages.innerHTML = "";
 
@@ -133,6 +134,14 @@ async function renderSuppliers() {
         <button id="brand_page_id: ${i}" class="${i === current_page ? 'active' : ''}" ${i === current_page ? 'disabled' : ''} onclick="change_page(${i})">${i}</button>
     `;
   }
+}
+
+// changing pages
+function change_page(page) {
+
+  current_page = page;
+
+  renderSuppliers();
 }
 
 // for deletion
@@ -340,4 +349,9 @@ function openSuppliers(){
 
 function openBrand(){
   window.open("../brand/brands.html", "_self");
+}
+
+function openUserManagement()
+{
+  window.open("../user/user.html", "_self");
 }

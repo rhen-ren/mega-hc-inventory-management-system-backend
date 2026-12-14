@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link rel="stylesheet" href="user-style.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <script src="user.js" defer></script>
+        <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;800&display=swap" rel="stylesheet">
+    </head>
+    <body>
+        <div class="con">
+            <div class="col1">
+                <div class="ims-logo">
+                    <img src="../src/svmhc-ims.png" width="70%" height="90%">
+                </div>
+                <button>
+                    MEDICAL CONSUMABLES
+                </button>
+                <button>
+                    NON MEDICAL CONSUMABLES
+                </button>
+                <button onclick="openSuppliers()">
+                    SUPPLIER
+                </button>
+                <button onclick="openBrand()">
+                    BRANDS
+                </button>
+                <button>
+                    INVENTORY REPORTS
+                </button>
+                <button onclick="openUserManagement()" class="chosenOne">
+                    USER MANAGEMENT
+                </button>
+
+                <div class="profile">
+                    <div class="prof-info">
+                        <div class="pic">
+                            <img src="../src/prof-icon.jpg.png" width="60%" height="40%">
+                        </div>
+                        <div class="info">
+                            <p class="account-name"></p>
+                            <p class="role-info"></p>
+                        </div>
+                    </div>
+                    <div class="prof-button">
+                        <button class="prof-but" onclick="window.location.href='../profile/profile.html'">VIEW PROFILE</button>
+                        <button class="prof-but">LOG-OUT</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col2">
+                <h1 id="user_details">USER DETAILS</h1>
+                <h4>USER ID: <span id="user_id"></span></h4>
+
+                <h3>I. USER INFORMATION</h3>
+                <hr>
+                <div class="fieldparent">
+                    <div class="c1">
+                        <div class="fieldcol1">
+                            <div class="gfieldcol1">
+                                <label>FIRST NAME: </label>
+                            </div>
+                            <div class="gfieldcol2">
+                                <p class="detail" id="first_name"></p>
+                            </div>
+                        </div>
+                        <div class="fieldcol2">
+                            <div class="gfieldcol1">
+                                <label>MIDDLE NAME: </label>
+                            </div>
+                            <div class="gfieldcol2">
+                                <p class="detail" id="middle_name"></p>
+                            </div>
+                        </div>
+                        <div class="fieldcol2">
+                            <div class="gfieldcol1">
+                                <label>LAST NAME: </label>
+                            </div>
+                            <div class="gfieldcol2">
+                                <p class="detail" id="last_name"></p>
+                            </div>
+                        </div>
+                        <div class="fieldcol2">
+                            <div class="gfieldcol1">
+                                <label>SUFFIX: </label>
+                            </div>
+                            <div class="gfieldcol2">
+                                <p class="detail" id="suffix"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="c2">
+                        <div class="fieldcol1">
+                            <div class="gfieldcol1">
+                                <label>BIRTHDATE: </label>
+                            </div>
+                            <div class="gfieldcol2">
+                                <p class="detail" id="birthdate"></p>
+                            </div>
+                        </div>
+                        <div class="fieldcol2">
+                            <div class="gfieldcol1">
+                                <label>EMAIL ADDRESS: </label>
+                            </div>
+                            <div class="gfieldcol2">
+                                <p class="detail" id="email_address"></p>
+                            </div>
+                        </div>
+                        <div class="fieldcol2">
+                            <div class="gfieldcol1">
+                                <label>PHONE NO.: </label>
+                            </div>
+                            <div class="gfieldcol2">
+                                <p class="detail" id="phone_number"></p>
+                            </div>
+                        </div>
+                        <div class="fieldcol2">
+                            <div class="gfieldcol1">
+                                <label class="test">.</label>
+                            </div>
+                            <div class="gfieldcol2">
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>II. EMPLOYEE INFORMATION</h3>
+                <hr>
+                <div class="fieldparent">
+                    <div class="c1">
+                        <div class="fieldcol1">
+                            <div class="gfieldcol1">
+                                <label>EMPLOYEE NUMBER: </label>
+                            </div>
+                            <div class="gfieldcol2">
+                                <p class="detail" id="employee_number"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="c2">
+                    </div>
+                </div>
+
+                <h3>III. USER ROLE</h3>
+                <hr>
+                <div class="fieldparent">
+                    <div class="c1">
+                        <div class="fieldcol1">
+                            <div class="gfieldcol1">
+                                <label>ROLE: </label>
+                            </div>
+                            <div class="gfieldcol2">
+                                <p class="detail" id="role"></p>
+                            </div>
+                        </div>
+                        
+                    </div>
+                    <div class="c2">
+                    </div>
+                </div>
+                <div class="buttons">
+                    <button class="cancel" onclick="goBack()">BACK</button>
+                    <button class="submit" onclick="openResetPassword()">RESET PASSWORD</button>
+                </div>
+            </div>
+        </div>
+        <div class="role-gui-bg" style="display: none;">
+            <div class="role-gui-box">
+                <h3>RESET PASSWORD</h3>
+                <p class="role-gui-name"></p>
+                <label>NEW PASSWORD:</label>
+                <input type="password" class="role-gui-new">
+                <br>
+                <label>RE-TYPE NEW PASSWORD:</label>
+                <input type="password" class="role-gui-retype">
+                <p class="role-gui-error"></p>
+                <div class="role-gui-buttons">
+                    <button class="cancel" onclick="closePassword()">CANCEL</button>
+                    <button class="submit" onclick="savePassword()">SAVE</button>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

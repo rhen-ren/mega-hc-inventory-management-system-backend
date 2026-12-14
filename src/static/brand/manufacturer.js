@@ -240,3 +240,7 @@ function brands(){
 function openSuppliers(){
   window.open("../supplier/suppliers.html", "_self");
 }
+
+function openUserManagement() {
+  window.open("../user/user.html", "_self");
+}

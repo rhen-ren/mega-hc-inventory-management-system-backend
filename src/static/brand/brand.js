@@ -289,3 +289,7 @@ function openSuppliers(){
 function openBrand(){
   window.open("../brand/brands.html", "_self");
 }
+
+function openUserManagement() {
+  window.open("../user/user.html", "_self");
+}

@@ -1,17 +1,17 @@
 <!DOCTYPE html>
 <html>
     <head>
-        <link rel="stylesheet" href="dashboard-style.css">
+        <link rel="stylesheet" href="dashboard.css">
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-         <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;800&display=swap" rel="stylesheet">
-        <script src="dashboard.js"></script>
+        <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;800&display=swap" rel="stylesheet">
+        <script src="dashboard.js" defer></script>
     </head>
     <body>
         <div class="con">
             <div class="col1">
                 <div class="ims-logo">
-                    <img src="../src/svmhc-ims.png" width="70%" height="90%">
+                    <img src="../src/svmhc-ims.png" onclick="openDashboard()" width="70%" height="90%">
                 </div>
                 <button>
                     MEDICAL CONSUMABLES
@@ -19,17 +19,17 @@
                 <button>
                     NON MEDICAL CONSUMABLES
                 </button>
-                <button>
+                <button onclick="openSuppliers()">
                     SUPPLIER
                 </button>
-                <button onclick="openBrand()" class="chosenOne">
+                <button onclick="openBrand()">
                     BRANDS
                 </button>
-                <button>
-                    INVENTORY REPORTS
-                </button>
-                <button>
+                <button onclick="openHistory()">
                     HISTORY
+                </button>
+                <button onclick="openUserManagement()">
+                    USER MANAGEMENT
                 </button>
 
                 <div class="profile">
@@ -49,7 +49,111 @@
                 </div>
             </div>
             <div class="col2">
-                <h1>DASHBOARD</h1>
+                <div class="header">
+                    <div class="head1">
+                        <h1>DASHBOARD</h1>
+                    </div>
+                    <div class="head2">
+                        <button class="action" onclick="openBatch()">Batch</button>
+                    </div>
+                </div>
+
+                <h4>SUMMARY</h4>
+                <div class="stock-levels-con">
+                    <div class="tile">
+                        <h5>Total Medicine & Vaccine Units</h5>
+                        <h2 id="count-medicine-vaccine">6,767</h2>
+                    </div>
+                    <div class="tile">
+                        <h5>Total Medical Supplies Units</h5>
+                        <h2 id="count-med-supplies">180</h2>
+                    </div>
+                    <div class="tile">
+                        <h5>Total Office Supplies Units</h5>
+                        <h2 id="count-office-supplies">8</h2>
+                    </div>
+                    <div class="tile">
+                        <h5>Total Furniture / Device / Equipment</h5>
+                        <h2 id="count-furn-devi-equi">10</h2>
+                    </div>
+                    <div class="tile">
+                        <h5>Users</h5>
+                        <h2 id="count-user">10</h2>
+                    </div>
+                </div>
+
+                <h4>LAST 30 DAYS</h4>
+                <div class="stock-levels-con">
+                    <div class="tile">
+                        <h5>IN</h5>
+                        <h2 id="count-in">180</h2>
+                    </div>
+                    <div class="tile">
+                        <h5>OUT</h5>
+                        <h2 id="count-out">280</h2>
+                    </div>
+                </div>
+
+                <h4>STOCK LEVELS</h4>
+                <div class="stock-levels-con">
+                    <div class="tile">
+                        <h5>Batches in Stock</h5>
+                        <h2 id="count-batches-in-stock">6,500</h2>
+                    </div>
+                    <div class="tile">
+                        <h5>Batches expiring in 90 days</h5>
+                        <h2 id="count-batches-expiring-90">1,257</h2>
+                    </div>
+                    <div class="tile">
+                        <h5>Expired Batches</h5>
+                        <h2 id="count-batches-expired">250</h2>
+                    </div>
+                    <div class="tile">
+                        <h5>Units at Risk</h5>
+                        <h2 id="count-units-risk">987</h2>
+                    </div>
+                    <div class="tile">
+                        <h5>Depleted Batches</h5>
+                        <h2 id="count-depleted">17</h2>
+                    </div>
+                </div>
+
+                <h4>FURNITURE, EQUIPMENT AND ELECTRONIC DEVICE</h4>
+                <div class="stock-levels-con">
+                    <div class="tile">
+                        <h5>Total Assets</h5>
+                        <h2 id="count-assets">198</h2>
+                    </div>
+                    <div class="tile">
+                        <h5>Batches Received</h5>
+                        <h2 id="count-batches">57</h2>
+                    </div>
+                    <div class="tile">
+                        <h5>Needs Replacement</h5>
+                        <h2 id="count-replacement">102</h2>
+                    </div>
+                    <div class="tile">
+                        <h5>Assets in Good Condition</h5>
+                        <h2 id="count-good">96</h2>
+                    </div>
+                </div>
+
+                <h4>USERS</h4>
+                <div class="stock-levels-con">
+                    <div class="tile">
+                        <h5>Super Admin:</h5>
+                        <h2 id="count-super-admin">6</h2>
+                    </div>
+                    <div class="tile">
+                        <h5>Inventory Personnel:</h5>
+                        <h2 id="count-inventory-personnel">2</h2>
+                    </div>
+                    <div class="tile">
+                        <h5>Disabled Accounts:</h5>
+                        <h2 id="count-disabled">1</h2>
+                    </div>
+                </div>
+                
             </div>
         </div>
     </body>

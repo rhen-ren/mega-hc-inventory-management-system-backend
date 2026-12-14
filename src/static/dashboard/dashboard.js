@@ -1,10 +1,11 @@
-// document.addEventListener("DOMContentLoaded", ()=>{
-//     sessionStorage.setItem("user_id", result.user_id);
-//     sessionStorage.setItem("user_name", result.first_name);
-// })
+function openBatch(){
+    window.open("batch/batch.html", "_self")
+}
 
+function openDashboard(){
+    window.open("dashboard.html", "_self");
+}
 
-function openBrand()
-{
-    window.location.href = "../brand/brands.html";
+function openHistory(){
+    window.open("../history/history.html", "_self");
 }

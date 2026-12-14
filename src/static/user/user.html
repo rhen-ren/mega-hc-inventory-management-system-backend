@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link rel="stylesheet" href="user-style.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;800&display=swap" rel="stylesheet">
+        <script src="user.js" defer></script>
+    </head>
+    <body>
+        <div class="con">
+            <div class="col1">
+                <div class="ims-logo">
+                    <img src="../src/svmhc-ims.png" width="70%" height="90%">
+                </div>
+                <button>
+                    MEDICAL CONSUMABLES
+                </button>
+                <button>
+                    NON MEDICAL CONSUMABLES
+                </button>
+                <button onclick="openSuppliers()">
+                    SUPPLIER
+                </button>
+                <button onclick="openBrand()">
+                    BRANDS
+                </button>
+                <button>
+                    INVENTORY REPORTS
+                </button>
+                <button onclick="openUserManagement()" class="chosenOne">
+                    USER MANAGEMENT
+                </button>
+
+                <div class="profile">
+                    <div class="prof-info">
+                        <div class="pic">
+                            <img src="../src/prof-icon.jpg.png" width="60%" height="40%">
+                        </div>
+                        <div class="info">
+                            <p class="account-name"></p>
+                            <p class="role-info"></p>
+                        </div>
+                    </div>
+                    <div class="prof-button">
+                        <button class="prof-but" onclick="window.location.href='../profile/profile.html'">VIEW PROFILE</button>
+                        <button class="prof-but">LOG-OUT</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col2">
+                <div class="header">
+                    <div class="head1">
+                        <h1>USER MANAGAMENET</h1>
+                    </div>
+                    <div class="head2">
+                        <button class="action">Search</button>
+                        <button class="action" onclick="createUser()">Add a User</button>
+                    </div>
+                </div>
+                <div class="user_table">
+                    <table>
+                        <colgroup>
+                            <col style="width: 15%">
+                            <col style="width: 15%">
+                            <col style="width: 15%">
+                            <col style="width: 15%">
+                            <col style="width: 15%">
+                            <col style="width: 12%">
+                            <col style="width: 12%">
+                        </colgroup>
+                        <tr>
+                            <th>USER ID</th>
+                            <th>EMPLOYEE NUMBER</th>
+                            <th>NAME</th>
+                            <th>EMAIL</th>
+                            <th>ROLE</th>
+                            <th></th>
+                            <th></th>
+                        </tr>
+                    </table>
+                </div>
+                <div class="pages" id="pages">
+                    <!-- <button>1</button>
+                    <button>2</button>
+                    <button>3</button>
+                    <button>4</button> -->
+                </div>
+            </div>
+        </div>
+        <div class="role-gui-bg" style="display: none;">
+            <div class="role-gui-box">
+                <h3>EDIT ROLE</h3>
+                <p class="role-gui-name"></p>
+                <p class="role-gui-current"></p>
+                <label>NEW ROLE:</label>
+                <select class="role-gui-select">
+                    <option value="1">Super Admin</option>
+                    <option value="2">Inventory Personnel</option>
+                    <option value="3">Disabled Account</option>
+                </select>
+                <div class="role-gui-buttons">
+                    <button class="cancel" onclick="closeRole()">CANCEL</button>
+                    <button class="submit role-gui-save">SAVE</button>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

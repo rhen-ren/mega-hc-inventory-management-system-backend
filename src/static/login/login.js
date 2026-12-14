@@ -37,6 +37,7 @@ async function authentication(){
     console.log(result);
     sessionStorage.setItem("user_first_name", result.first_name);
     sessionStorage.setItem("user_role", result.role.role);
+    sessionStorage.setItem("user_id", result.user_id);
 
     window.location.href = "../dashboard/dashboard.html";
 
