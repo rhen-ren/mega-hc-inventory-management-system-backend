@@ -36,9 +36,9 @@ def get_medicine(batch_id: int, db: Session):
 
 def create_medicine(data: MedicalConsumableCreate, db: Session) -> dict:
     try:
-        current_supplier: Supplier = db.get(Supplier, data.supplier_id)
+        current_supplier: Supplier = db.get(Supplier, data.medicine.supplier_id)
         new_batch: Batch = Batch(
-            supplier_id = data.supplier_id,
+            supplier_id = data.medicine.supplier_id,
             is_medical_consumable = True
         )
 
@@ -47,7 +47,7 @@ def create_medicine(data: MedicalConsumableCreate, db: Session) -> dict:
 
         new_history: History = History(
             batch_id = new_batch.batch_id,
-            user_id = data.user_id,
+            user_id = data.medicine.user_id,
             in_or_out = "In",
             quantity = data.quantity
         )
@@ -67,9 +67,9 @@ def create_medicine(data: MedicalConsumableCreate, db: Session) -> dict:
 
         new_medicine: Medicine = Medicine(
             medical_consumable_id = new_medical_consumable.medical_consumable_id,
-            medicine_name = data.medicine_name,
-            dosage_strength = data.dosage_strength,
-            form = data.form
+            medicine_name = data.medicine.medicine_name,
+            dosage_strength = data.medicine.dosage_strength,
+            form = data.medicine.form
         )
         db.add(new_medicine)
         db.commit()
@@ -90,32 +90,32 @@ def create_medicine(data: MedicalConsumableCreate, db: Session) -> dict:
 
 def update_medicine(batch_id: int, data: MedicalConsumableCreate, db: Session):
     try:
+        
         current_medicine: MedicalConsumable = db.execute(select(MedicalConsumable).join(MedicalConsumable.batch).join(MedicalConsumable.medicine).where(Batch.batch_id == batch_id)).scalars().one()
-
+        prev_quantity = current_medicine.quantity
         
         if data.quantity_out:
             current_medicine.quantity -= data.quantity_out
-            db.flush()
+
         else:
             current_medicine.quantity = data.quantity
-            current_medicine.batch.supplier_id = data.supplier_id
-            current_medicine.medicine.medicine_name = data.medicine_name
-            current_medicine.medicine.dosage_strength = data.dosage_strength
-            current_medicine.medicine.form = data.form
+            current_medicine.batch.supplier_id = data.medicine.supplier_id
+            current_medicine.medicine.medicine_name = data.medicine.medicine_name
+            current_medicine.medicine.dosage_strength = data.medicine.dosage_strength
+            current_medicine.medicine.form = data.medicine.form
             current_medicine.expiration_date = data.expiration_date
             db.flush()
 
         new_history: History = History(
             batch_id = current_medicine.batch_id,
-            user_id = data.user_id,
+            user_id = data.medicine.user_id,
             in_or_out = "Out",
-            quantity = current_medicine.quantity
+            quantity = prev_quantity
         )
         db.add(new_history)
         db.commit()
 
         return MedicalConsumableResponse.model_validate(current_medicine)
     except Exception as e:
-        print(e)
         db.rollback()
-        raise HTTPException(500, e)
+        raise HTTPException(500)

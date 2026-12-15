@@ -1,5 +1,5 @@
 from sqlalchemy.orm import Mapped, mapped_column, relationship
-from sqlalchemy import String, ForeignKey
+from sqlalchemy import String, ForeignKey, Integer
 from src.db import Base
 
 from typing import TYPE_CHECKING
@@ -12,6 +12,6 @@ class MedicalSupplies(Base):
     medical_consumable_id: Mapped[int] = mapped_column(ForeignKey("MedicalConsumable.medical_consumable_id"), primary_key=True)
     item_name: Mapped[str] = mapped_column(String(250), nullable=False)
     description: Mapped[str] = mapped_column(String(250), nullable=True)
-    unit: Mapped[str] = mapped_column(String(250), nullable=False)
+    unit: Mapped[int] = mapped_column(Integer, nullable=False)
 
     medical_consumable: Mapped["MedicalConsumable"] = relationship("MedicalConsumable", back_populates="medical_supplies")

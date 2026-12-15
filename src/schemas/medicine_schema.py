@@ -7,8 +7,8 @@ class MedicineCount(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
 class MedicineCreate(BaseModel):
-    user_id: int = Field(default=None, ge=1)
-    supplier_id: int = Field(default=None, ge=1)
+    user_id: int = Field(default=None)
+    supplier_id: int = Field(default=None)
     medicine_name: str = Field(default=None, min_length=1)
     dosage_strength: str = Field(default=None, min_length=1)
     form: str = Field(default=None, min_length=1)
