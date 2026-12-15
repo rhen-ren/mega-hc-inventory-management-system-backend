@@ -157,15 +157,25 @@ td{
     font-size: 14px;
     border-bottom: 2px solid black;
 }
-.pages{
+.pages {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 1%
+    flex-wrap: wrap;
+    gap: 1%;
+    height: 50px;
+
 }
-.pages button{
+
+.pages button {
     width: 3%;
     padding: 1%;
+    margin-top: 0;
+}
+
+.pages button.active {
+    background-color: #f7c515;
+
 }
 
 h3{
@@ -341,4 +351,8 @@ option{
 .out-gui-buttons button, .out-gui-buttons button:hover{
     width: 100%;
     margin-top: 0;
+}
+.medicine_table {
+    height: 80%;
+    overflow-y: auto;
 }

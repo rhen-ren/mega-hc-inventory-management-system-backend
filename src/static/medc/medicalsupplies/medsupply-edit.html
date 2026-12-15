@@ -5,6 +5,7 @@
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <script src="medicalsupplies.js" defer></script>
+        <script src="medicalsupplies_edit.js" defer></script>
         <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;800&display=swap" rel="stylesheet">
     </head>
     <body>
@@ -25,11 +26,11 @@
                 <button onclick="openBrand()">
                     BRANDS
                 </button>
-                <button>
-                    INVENTORY REPORTS
-                </button>
-                <button>
+                <button onclick="openHistory()">
                     HISTORY
+                </button>
+                <button onclick="openUserManagement()">
+                    USER MANAGEMENT
                 </button>
 
                 <div class="profile">
@@ -38,12 +39,12 @@
                             <img src="../../src/prof-icon.jpg.png" width="60%" height="40%">
                         </div>
                         <div class="info">
-                            <p class="account-name">Bae Suzy</p>
-                            <p class="role-info">Inventory Personnel</p>
+                            <p class="account-name"></p>
+                            <p class="role-info"></p>
                         </div>
                     </div>
                     <div class="prof-button">
-                        <button class="prof-but">VIEW PROFILE</button>
+                        <button class="prof-but" onclick="window.location.href='../../profile/profile.html'">VIEW PROFILE</button>
                         <button class="prof-but">LOG-OUT</button>
                     </div>
                 </div>
@@ -60,7 +61,7 @@
                                 <label>BATCH ID: </label>
                             </div>
                             <div class="gfieldcol2">
-                                <input disabled type="text" id="batch_id">
+                                <input disabled type="text" id="edit_batch_id">
                             </div>
                         </div>
                         <div class="fieldcol2">
@@ -69,8 +70,7 @@
                             </div>
                             <div class="gfieldcol2">
                                 <select id="supplier_id">
-                                    <option>test</option>
-                                    <option>test</option>
+                                    <option></option>
                                 </select>
                             </div>
                         </div>
@@ -95,7 +95,7 @@
                         </div>
                         <div class="fieldcol2">
                             <div class="gfieldcol1">
-                                <label>QUANTITY: </label>
+                                <label>QUANTITY PER UNIT: </label>
                             </div>
                             <div class="gfieldcol2">
                                 <input type="text" id="quantity">
@@ -103,10 +103,26 @@
                         </div>
                         <div class="fieldcol2">
                             <div class="gfieldcol1">
+                                <label>UNIT: </label>
+                            </div>
+                            <div class="gfieldcol2">
+                                <input type="text" id="unit">
+                            </div>
+                        </div>
+                        <div class="fieldcol2">
+                            <div class="gfieldcol1">
+                                <label>EXPIRATION DATE: </label>
+                            </div>
+                            <div class="gfieldcol2">
+                                <input type="date" id="expiration_date">
+                            </div>
+                        </div>
+                        <div class="fieldcol2">
+                            <div class="gfieldcol1">
                                 <label>DESCRIPTION: </label>
                             </div>
                             <div class="gfieldcol2">
-                                <textarea id="description" rows="10" cols="35"></textarea>
+                                <textarea id="description" maxlength="250" rows="10" cols="35" style="resize: none;"></textarea>
                             </div>
                         </div>
                     </div>
@@ -115,7 +131,7 @@
                 </div>
                 <div class="buttons">
                     <button class="cancel" onclick="backToDetails()">CANCEL</button>
-                    <button class="submit" type="button">SAVE</button>
+                    <button class="submit" onclick="save_edit()" type="button">SAVE</button>
                 </div>
             </div>
         </div>

@@ -4,7 +4,8 @@
         <link rel="stylesheet" href="vaccine-style.css">
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <script src="vaccine.js"></script>
+        <script src="vaccine.js" defer></script>
+        <script src="vaccine_create.js" defer></script>
          <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;800&display=swap" rel="stylesheet">
     </head>
     <body>
@@ -25,11 +26,11 @@
                 <button onclick="openBrand()">
                     BRANDS
                 </button>
-                <button>
-                    INVENTORY REPORTS
-                </button>
-                <button>
+                <button onclick="openHistory()">
                     HISTORY
+                </button>
+                <button onclick="openUserManagement()">
+                    USER MANAGEMENT
                 </button>
 
                 <div class="profile">
@@ -38,12 +39,12 @@
                             <img src="../../src/prof-icon.jpg.png" width="60%" height="40%">
                         </div>
                         <div class="info">
-                            <p class="account-name">Bae Suzy</p>
-                            <p class="role-info">Inventory Personnel</p>
+                            <p class="account-name"></p>
+                            <p class="role-info"></p>
                         </div>
                     </div>
                     <div class="prof-button">
-                        <button class="prof-but">VIEW PROFILE</button>
+                        <button class="prof-but" onclick="window.location.href='../../profile/profile.html'">VIEW PROFILE</button>
                         <button class="prof-but">LOG-OUT</button>
                     </div>
                 </div>
@@ -68,9 +69,9 @@
                                 <label>SUPPLIER: </label>
                             </div>
                             <div class="gfieldcol2">
-                                <select id="supplier_id">
-                                    <option value="1">1 - ABC Supplies Inc. - Juan Dela Cruz</option>
-                                    <option value="2">2 - HAHAHA Inc. - Bill Board</option>
+                                <select id="vaccine_create_supplier_select">
+                                    <option></option>
+
                                 </select>
                             </div>
                         </div>
@@ -89,7 +90,7 @@
                                 <label>VACCINE NAME: </label>
                             </div>
                             <div class="gfieldcol2">
-                                <input type="text">
+                                <input type="text" id="vaccine_name">
                             </div>
                         </div>
                         <div class="fieldcol1">
@@ -97,7 +98,7 @@
                                 <label>DOSES PER VIAL: </label>
                             </div>
                             <div class="gfieldcol2">
-                                <input type="text">
+                                <input type="text" id="doses_per_vial">
                             </div>
                         </div>
                         <div class="fieldcol1">
@@ -118,7 +119,7 @@
                                 <label>TARGET DISEASE: </label>
                             </div>
                             <div class="gfieldcol2">
-                                <input type="text">
+                                <input type="text" id="target_disease">
                             </div>
                         </div>
                         <div class="fieldcol1">
@@ -126,7 +127,7 @@
                                 <label>QUANTITY: </label>
                             </div>
                             <div class="gfieldcol2">
-                                <input type="number">
+                                <input type="number" id="quantity">
                             </div>
                         </div>
                         <div class="fieldcol1">
@@ -134,7 +135,7 @@
                                 <label>EXPIRATION DATE: </label>
                             </div>
                             <div class="gfieldcol2">
-                                <input type="calendar">
+                                <input type="date" id="expiration_date">
                             </div>
                         </div>
                         <div class="fieldcol1">
@@ -142,7 +143,7 @@
                                 <label>STORAGE CONDITION: </label>
                             </div>
                             <div class="gfieldcol2">
-                                <input type="text">
+                                <input type="text" id="storage_condition">
                             </div>
                         </div>
                     </div>
@@ -151,7 +152,7 @@
                 </div>
                 <div class="buttons">
                     <button class="cancel" onclick="goBack()">CANCEL</button>
-                    <button class="submit" onclick="openSubmit()">SUBMIT</button>
+                    <button class="submit" onclick="create_vaccine()">SUBMIT</button>
                 </div>
             </div>
         </div>

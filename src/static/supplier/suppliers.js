@@ -355,3 +355,12 @@ function openUserManagement()
 {
   window.open("../user/user.html", "_self");
 }
+
+function openMedicalConsumables() {
+  window.open("../medc/medical-consumables.html", "_self")
+}
+
+function openHistory()
+{
+  window.open("../history/history.html", "_self")
+}

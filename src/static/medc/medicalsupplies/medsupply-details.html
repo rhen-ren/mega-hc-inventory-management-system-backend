@@ -25,11 +25,11 @@
                 <button onclick="openBrand()">
                     BRANDS
                 </button>
-                <button>
-                    INVENTORY REPORTS
-                </button>
-                <button>
+                <button onclick="openHistory()">
                     HISTORY
+                </button>
+                <button onclick="openUserManagement()">
+                    USER MANAGEMENT
                 </button>
 
                 <div class="profile">
@@ -38,12 +38,12 @@
                             <img src="../../src/prof-icon.jpg.png" width="60%" height="40%">
                         </div>
                         <div class="info">
-                            <p class="account-name">Bae Suzy</p>
-                            <p class="role-info">Inventory Personnel</p>
+                            <p class="account-name"></p>
+                            <p class="role-info"></p>
                         </div>
                     </div>
                     <div class="prof-button">
-                        <button class="prof-but">VIEW PROFILE</button>
+                        <button class="prof-but" onclick="window.location.href='../../profile/profile.html'">VIEW PROFILE</button>
                         <button class="prof-but">LOG-OUT</button>
                     </div>
                 </div>
@@ -92,7 +92,7 @@
                         </div>
                         <div class="fieldcol2">
                             <div class="gfieldcol1">
-                                <label>Quantity: </label>
+                                <label>QUANTITY PER UNIT: </label>
                             </div>
                             <div class="gfieldcol2">
                                 <p class="detail" id="quantity"></p>
@@ -100,7 +100,23 @@
                         </div>
                         <div class="fieldcol2">
                             <div class="gfieldcol1">
-                                <label>Description: </label>
+                                <label>UNIT: </label>
+                            </div>
+                            <div class="gfieldcol2">
+                                <p class="detail" id="unit"></p>
+                            </div>
+                        </div>
+                        <div class="fieldcol2">
+                            <div class="gfieldcol1">
+                                <label>EXPIRATION DATE: </label>
+                            </div>
+                            <div class="gfieldcol2">
+                                <p class="detail" id="expiration_date"></p>
+                            </div>
+                        </div>
+                        <div class="fieldcol2">
+                            <div class="gfieldcol1">
+                                <label>DESCRIPTION: </label>
                             </div>
                             <div class="gfieldcol2">
                                 <p class="detail" id="description"></p>

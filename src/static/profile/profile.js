@@ -170,6 +170,10 @@ function openMedicalConsumables(){
     window.open("../medc/medical-consumables.html", "_self")
 }
 
+function openHistory() {
+  window.open("../history/history.html", "_self")
+}
+
 function init() {
   const firstName = sessionStorage.getItem("user_first_name") ?? "";
   const userRole = sessionStorage.getItem("user_role") ?? "";

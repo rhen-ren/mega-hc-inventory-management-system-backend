@@ -88,7 +88,7 @@ async function renderUser() {
   //   },
   // });
 
-  const u = await get_users(current_page, item_per_page)
+  const u = await get_users(current_page, item_per_page);
   // store natin lahat ng users sa session
   sessionStorage.setItem("current_user", JSON.stringify(u));
 
@@ -208,7 +208,7 @@ async function showDetails() {
   });
 
   const user = await response.json();
-  // store this use in session
+  // store this medicine in session
   sessionStorage.setItem("current_user", JSON.stringify(user));
 
   if (!user) {
@@ -291,6 +291,14 @@ function openSuppliers() {
 
 function openBrand() {
   window.open("../brand/brands.html", "_self");
+}
+
+function openMedicalConsumables() {
+  window.open("../medc/medical-consumables.html", "_self")
+}
+
+function openHistory() {
+  window.open("../history/history.html", "_self")
 }
 
 // password reset ui

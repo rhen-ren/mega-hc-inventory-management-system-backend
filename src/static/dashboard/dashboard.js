@@ -1,11 +1,15 @@
-function openBatch(){
-    window.open("batch/batch.html", "_self")
+function openSuppliers() {
+    window.open("../supplier/suppliers.html", "_self");
 }
 
-function openDashboard(){
-    window.open("dashboard.html", "_self");
+function openBrand() {
+    window.open("../brand/brands.html", "_self");
 }
 
-function openHistory(){
-    window.open("../history/history.html", "_self");
+function openMedicalConsumables() {
+    window.open("../medc/medical-consumables.html", "_self")
+}
+
+function openUserManagement() {
+    window.open("../user/user.html", "_self")
 }

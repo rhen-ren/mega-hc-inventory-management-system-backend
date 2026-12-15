@@ -5,7 +5,7 @@
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
          <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;800&display=swap" rel="stylesheet">
-         <script src="medical-consumables.js"></script>
+         <script src="medical-consumables.js" defer></script>
     </head>
     <body>
         <div class="con">
@@ -19,17 +19,17 @@
                 <button>
                     NON MEDICAL CONSUMABLES
                 </button>
-                <button>
+                <button onclick="openSuppliers()">
                     SUPPLIER
                 </button>
-                <button>
+                <button onclick="openBrand()">
                     BRANDS
                 </button>
-                <button>
-                    INVENTORY REPORTS
-                </button>
-                <button>
+                <button onclick="openHistory()">
                     HISTORY
+                </button>
+                <button onclick="openUserManagement()">
+                    USER MANAGEMENT
                 </button>
 
                 <div class="profile">
@@ -38,12 +38,12 @@
                             <img src="../src/prof-icon.jpg.png" width="60%" height="40%">
                         </div>
                         <div class="info">
-                            <p class="account-name">Bae Suzy</p>
-                            <p class="role-info">Inventory Personnel</p>
+                            <p class="account-name"></p>
+                            <p class="role-info"></p>
                         </div>
                     </div>
                     <div class="prof-button">
-                        <button class="prof-but">VIEW PROFILE</button>
+                        <button class="prof-but" onclick="window.location.href='../profile/profile.html'">VIEW PROFILE</button>
                         <button class="prof-but">LOG-OUT</button>
                     </div>
                 </div>
@@ -53,19 +53,19 @@
                 <div class="medc-options">
                     <div class="options" onclick="medicine()">
                         <div class="img-con" >
-                            <img src="../src/medicine.png" width="80%">
+                            <img src="../src/medicine.png" width="80%" draggable="false">
                         </div>
                         <p class="opt-title">MEDICINE</p>
                     </div>
                     <div class="options" onclick="vaccine()">
                         <div class="img-con">
-                            <img src="../src/vaccine.png" width="80%">
+                            <img src="../src/vaccine.png" width="80%" draggable="false">
                         </div>
                         <p class="opt-title">VACCINE</p>
                     </div>
                     <div class="options">
                         <div class="img-con" onclick="medicalsupplies()">
-                            <img src="../src/medsupply.png" width="80%">
+                            <img src="../src/medsupply.png" width="80%" draggable="false">
                         </div>
                         <p class="opt-title">MEDICAL SUPPLY</p>
                     </div>

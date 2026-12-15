@@ -5,6 +5,7 @@
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <script src="vaccine.js" defer></script>
+        <script src="vaccine_edit.js" defer></script>
         <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;800&display=swap" rel="stylesheet">
     </head>
     <body>
@@ -25,11 +26,11 @@
                 <button onclick="openBrand()">
                     BRANDS
                 </button>
-                <button>
-                    INVENTORY REPORTS
-                </button>
-                <button>
+                <button onclick="openHistory()">
                     HISTORY
+                </button>
+                <button onclick="openUserManagement()">
+                    USER MANAGEMENT
                 </button>
 
                 <div class="profile">
@@ -38,12 +39,12 @@
                             <img src="../../src/prof-icon.jpg.png" width="60%" height="40%">
                         </div>
                         <div class="info">
-                            <p class="account-name">Bae Suzy</p>
-                            <p class="role-info">Inventory Personnel</p>
+                            <p class="account-name"></p>
+                            <p class="role-info"></p>
                         </div>
                     </div>
                     <div class="prof-button">
-                        <button class="prof-but">VIEW PROFILE</button>
+                        <button class="prof-but" onclick="window.location.href='../../profile/profile.html'">VIEW PROFILE</button>
                         <button class="prof-but">LOG-OUT</button>
                     </div>
                 </div>
@@ -60,7 +61,7 @@
                                 <label>BATCH ID: </label>
                             </div>
                             <div class="gfieldcol2">
-                                <input disabled type="text" id="batch_id">
+                                <input disabled type="text" id="edit_batch_id">
                             </div>
                         </div>
                         <div class="fieldcol2">
@@ -69,8 +70,7 @@
                             </div>
                             <div class="gfieldcol2">
                                 <select id="supplier_id">
-                                    <option>test</option>
-                                    <option>test</option>
+                                    <option></option>
                                 </select>
                             </div>
                         </div>
@@ -90,7 +90,7 @@
                                 <label>VACCINE NAME: </label>
                             </div>
                             <div class="gfieldcol2">
-                                <input disabled type="text" id="vaccine_name">
+                                <input type="text" id="vaccine_name">
                             </div>
                         </div>
                         <div class="fieldcol2">
@@ -98,7 +98,7 @@
                                 <label>DOSES PER VIAL: </label>
                             </div>
                             <div class="gfieldcol2">
-                                <input disabled type="text" id="doses_per_vial">
+                                <input type="text" id="doses_per_vial">
                             </div>
                         </div>
                         <div class="fieldcol2">
@@ -107,10 +107,10 @@
                             </div>
                             <div class="gfieldcol2">
                                <select id="dosage_form">
-                                    <option>Liquid Suspension</option>
-                                    <option>Lyohilized Powders</option>
-                                    <option>Oral Liquids / Capsules</option>
-                                    <option>Intranasal Sprays</option>
+                                    <option value="liquid suspension">Liquid Suspension</option>
+                                    <option value="lyophilized powders">Lyohilized Powders</option>
+                                    <option value="oral liquids capsules">Oral Liquids / Capsules</option>
+                                    <option value="intranasal sprays">Intranasal Sprays</option>
                                 </select>
                             </div>
                         </div>
@@ -119,7 +119,7 @@
                                 <label>TARGET DISEASE: </label>
                             </div>
                             <div class="gfieldcol2">
-                                <input type="number" id="target_disease">
+                                <input type="str" id="target_disease">
                             </div>
                         </div>
                         <div class="fieldcol2">
@@ -152,7 +152,7 @@
                 </div>
                 <div class="buttons">
                     <button class="cancel" onclick="backToDetails()">CANCEL</button>
-                    <button class="submit" type="button">SAVE</button>
+                    <button class="submit" onclick="save_edit()" type="button">SAVE</button>
                 </div>
             </div>
         </div>

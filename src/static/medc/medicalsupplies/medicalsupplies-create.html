@@ -4,7 +4,8 @@
         <link rel="stylesheet" href="medicalsupplies-style.css">
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <script src="medicalsupplies.js"></script>
+        <script src="medicalsupplies.js" defer></script>
+        <script src="medicalsupplies_create.js" defer></script>
          <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;800&display=swap" rel="stylesheet">
     </head>
     <body>
@@ -25,11 +26,11 @@
                 <button onclick="openBrand()">
                     BRANDS
                 </button>
-                <button>
-                    INVENTORY REPORTS
-                </button>
-                <button>
+                <button onclick="openHistory()">
                     HISTORY
+                </button>
+                <button  onclick="openUserManagement()">
+                    USER MANGEMENT
                 </button>
 
                 <div class="profile">
@@ -38,12 +39,12 @@
                             <img src="../../src/prof-icon.jpg.png" width="60%" height="40%">
                         </div>
                         <div class="info">
-                            <p class="account-name">Bae Suzy</p>
-                            <p class="role-info">Inventory Personnel</p>
+                            <p class="account-name"></p>
+                            <p class="role-info"></p>
                         </div>
                     </div>
                     <div class="prof-button">
-                        <button class="prof-but">VIEW PROFILE</button>
+                        <button class="prof-but" onclick="window.location.href='../../profile/profile.html'">VIEW PROFILE</button>
                         <button class="prof-but">LOG-OUT</button>
                     </div>
                 </div>
@@ -68,9 +69,8 @@
                                 <label>SUPPLIER: </label>
                             </div>
                             <div class="gfieldcol2">
-                                <select>
-                                    <option>1 - ABC Supplies Inc. - Juan Dela Cruz</option>
-                                    <option>2 - HAHAHA Inc. - Bill Board</option>
+                                <select id="medical_supplies_supplier_select">
+                                    <option></option>
                                 </select>
                             </div>
                         </div>
@@ -89,15 +89,31 @@
                                 <label>MEDICAL SUPPLY NAME: </label>
                             </div>
                             <div class="gfieldcol2">
-                                <input type="text">
+                                <input type="text" id="item_name">
                             </div>
                         </div>
                         <div class="fieldcol1">
                             <div class="gfieldcol1">
-                                <label>QUANTITY: </label>
+                                <label>QUANTITY PER UNIT: </label>
                             </div>
                             <div class="gfieldcol2">
-                                <input type="text">
+                                <input type="text" id="quantity">
+                            </div>
+                        </div>
+                        <div class="fieldcol1">
+                            <div class="gfieldcol1">
+                                <label>UNIT: </label>
+                            </div>
+                            <div class="gfieldcol2">
+                                <input type="text" id="unit">
+                            </div>
+                        </div>
+                        <div class="fieldcol1">
+                            <div class="gfieldcol1">
+                                <label>EXPIRATION DATE: </label>
+                            </div>
+                            <div class="gfieldcol2">
+                                <input type="date" id="date">
                             </div>
                         </div>
                         <div class="fieldcol1">
@@ -105,7 +121,7 @@
                                 <label>DESCRIPTION: </label>
                             </div>
                             <div class="gfieldcol2">
-                                <textarea id="description" rows="10" cols="35"></textarea>
+                                <textarea id="description" maxlength="250" rows="10" cols="35" style="resize: none; "></textarea>
                             </div>
                         </div>
                     </div>
@@ -114,7 +130,7 @@
                 </div>
                 <div class="buttons">
                     <button class="cancel" onclick="goBack()">CANCEL</button>
-                    <button class="submit" onclick="openSubmit()">SUBMIT</button>
+                    <button class="submit" onclick="create_medical_supplies()">SUBMIT</button>
                 </div>
             </div>
         </div>

@@ -11,9 +11,9 @@
         <div class="con">
             <div class="col1">
                 <div class="ims-logo">
-                    <img src="../../src/svmhc-ims.png" onclick="openDashboard()" width="70%" height="90%">
+                    <img src="../src/svmhc-ims.png" onclick="openDashboard()" width="70%" height="90%">
                 </div>
-                <button>
+                <button onclick="openMedicalConsumables()">
                     MEDICAL CONSUMABLES
                 </button>
                 <button>
@@ -35,15 +35,15 @@
                 <div class="profile">
                     <div class="prof-info">
                         <div class="pic">
-                            <img src="../../src/prof-icon.jpg.png" width="60%" height="40%">
+                            <img src="../src/prof-icon.jpg.png" width="60%" height="40%">
                         </div>
                         <div class="info">
-                            <p class="account-name">Bae Suzy</p>
-                            <p class="role-info">Inventory Personnel</p>
+                            <p class="account-name"></p>
+                            <p class="role-info"></p>
                         </div>
                     </div>
                     <div class="prof-button">
-                        <button class="prof-but">VIEW PROFILE</button>
+                        <button class="prof-but" onclick="window.location.href='../profile/profile.html'">VIEW PROFILE</button>
                         <button class="prof-but">LOG-OUT</button>
                     </div>
                 </div>
@@ -58,23 +58,35 @@
                     </div>
                 </div>
 
-                <table>
-                    <tr>
-                        <th>HISTORY ID</th>
-                        <th>BATCH ID</th>
-                        <th>IN / OUT</th>
-                        <th>TYPE</th>
-                        <th>NAME</th>
-                        <th>QUANTITY</th>
-                        <th>TIMESTAMP</th>
-                        <th></th>
-                    </tr>
-                </table>
-                <div class="pages">
-                    <button>1</button>
+                <div class="history_table">
+                    <colgroup>
+                        <col style="width: 13%">
+                        <col style="width: 13%">
+                        <col style="width: 13%">
+                        <col style="width: 13%">
+                        <col style="width: 13%;">
+                        <col style="width: 13%;">
+                        <col style="width: 10%;">
+
+                    </colgroup>
+                    <table>
+                        <tr>
+                            <th>HISTORY ID</th>
+                            <th>BATCH ID</th>
+                            <th>IN / OUT</th>
+                            <th>TYPE</th>
+                            <th>NAME</th>
+                            <th>QUANTITY/UNIT</th>
+                            <th>TIMESTAMP</th>
+                            <th></th>
+                        </tr>
+                    </table>
+                </div>
+                <div class="pages" id="pages">
+                    <!-- <button>1</button>
                     <button>2</button>
                     <button>3</button>
-                    <button>4</button>
+                    <button>4</button> -->
                 </div>
             </div>
         </div>
