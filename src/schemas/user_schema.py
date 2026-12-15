@@ -15,9 +15,9 @@ class UserLoginResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
 class UserResponse(UserLoginResponse):
-    middle_name: str
+    middle_name: str | None = None
     last_name: str
-    suffix: str
+    suffix: str | None = None
     birthdate: date
     phone_number: str
     employee_number: str
