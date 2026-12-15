@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from src.db import Base, engine
 from src.models import *
-from src.routers import role_router, user_router, supplier_router, brand_router, manufacturer_router
+from src.routers import role_router, user_router, supplier_router, brand_router, manufacturer_router, medicine_router, vaccine_router, medical_supplies_router, history_router
 from starlette.middleware.sessions import SessionMiddleware
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
@@ -23,10 +23,19 @@ app.include_router(user_router.router)
 app.include_router(supplier_router.router)
 app.include_router(brand_router.router)
 app.include_router(manufacturer_router.router)
+app.include_router(medicine_router.router)
+app.include_router(vaccine_router.router)
+app.include_router(medical_supplies_router.router)
+app.include_router(history_router.router)
 
+
+# app.mount(
+#     "/static", StaticFiles(directory="D:/Web/Cloned/SunValley"), name="static"
+# )
 app.mount(
     "/static", StaticFiles(directory="src/static"), name="static"
 )
+
 
 #creates the databasekimikimi
 Base.metadata.create_all(bind=engine)
