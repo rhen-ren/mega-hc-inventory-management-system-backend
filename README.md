@@ -48,6 +48,13 @@ In this checkout, executable\ contains the launcher's Python source (launch_app.
 The launcher opens the hosted application and does not start the local API or use your local database.
 The executable is unsigned, so Windows may show a security or SmartScreen warning. Only run it if you trust its source.
 
+## Default Login Credentials
+
+Use the following credentials to access the currently hosted application:
+
+- **Email:** `john.doe@email.com`
+- **Password:** `password`
+
 ## Configure a database
 
 Set `DATABASE_URL` in your `.env`. If omitted, the app uses the SQLite file `sunvalleymegahc.db` in the repository folder. The database server and database must already exist for non-SQLite databases; the app creates its tables at startup.
