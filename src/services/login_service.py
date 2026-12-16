@@ -8,7 +8,7 @@ from src.schemas.user_schema import UserLoginResponse
 def login_user(username: str, password: str, db: Session) -> UserLoginResponse:
     password_hash = PasswordHash.recommended()
 
-    user: User = db.execute(select(User).where(User.first_name == username)).scalars().first()
+    user: User = db.execute(select(User).where(User.email_address == username)).scalars().first()
 
     if not user:
         raise HTTPException(401)
