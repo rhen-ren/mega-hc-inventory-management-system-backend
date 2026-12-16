@@ -42,7 +42,7 @@ The API is available at <http://127.0.0.1:8000>; interactive API documentation i
 
 ## Try the packaged app
 
-Download the latest packaged application from GitHub Releases – Launcher v2.
+Download the latest packaged application from [Download Launcher v2](https://github.com/rhen-ren/mega-hc-inventory-management-system-backend/releases/tag/launcherv2).  
 Alternatively, if you've already cloned the repository, run dist\launch_app.exe to open the packaged desktop launcher.
 In this checkout, executable\ contains the launcher's Python source (launch_app.py); the packaged .exe is in dist\.
 The launcher opens the hosted application and does not start the local API or use your local database.
