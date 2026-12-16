@@ -4,12 +4,12 @@ import webview
 
 URL = "https://mega-hc-inventory-management-system-backend.fastapicloud.dev/static/login/login.html"
 
-window = webview.create_window("SunValleyMegaHC", URL)
+window = webview.create_window("SunValleyMegaHC", URL, resizable=True, min_size=(1366, 768))
 
 
 def check_connection():
     try:
-        response = requests.get(URL, timeout=6)
+        response = requests.get(URL, timeout=10)
         response.raise_for_status()
     except requests.exceptions.RequestException:
         retry = window.create_confirmation_dialog(
