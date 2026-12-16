@@ -15,7 +15,7 @@ app.add_middleware(
     SessionMiddleware, secret_key=os.getenv("SECRET_KEY"), max_age=3600, same_site="none", https_only=True
 )
 app.add_middleware(
-    CORSMiddleware, allow_origins=["http://127.0.0.1:3000"], allow_credentials=True, allow_methods=["*"], allow_headers=["*"]
+    CORSMiddleware, allow_origins=["https://mega-hc-inventory-management-system-backend.fastapicloud.dev"], allow_credentials=True, allow_methods=["*"], allow_headers=["*"]
 )
 
 
