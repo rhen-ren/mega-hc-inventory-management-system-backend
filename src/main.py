@@ -1,7 +1,9 @@
 from fastapi import FastAPI
 from src.db import Base, engine
 from src.models import *
-from src.routers import role_router, user_router, supplier_router, brand_router, manufacturer_router, medicine_router, vaccine_router, medical_supplies_router, history_router
+from src.routers import role_router, user_router, supplier_router, brand_router, manufacturer_router, medicine_router, vaccine_router, medical_supplies_router, history_router, furniture_router, medical_equipment_router, electronic_device_router, office_supplies_router
+from src.routers import dashboard_router
+from src.routers import batch_router
 from starlette.middleware.sessions import SessionMiddleware
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
@@ -27,6 +29,12 @@ app.include_router(medicine_router.router)
 app.include_router(vaccine_router.router)
 app.include_router(medical_supplies_router.router)
 app.include_router(history_router.router)
+app.include_router(furniture_router.router)
+app.include_router(medical_equipment_router.router)
+app.include_router(electronic_device_router.router)
+app.include_router(office_supplies_router.router)
+app.include_router(dashboard_router.router)
+app.include_router(batch_router.router)
 
 
 # app.mount(
