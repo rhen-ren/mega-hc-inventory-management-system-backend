@@ -9,3 +9,10 @@ class BatchCreate(BaseModel):
 
 class BatchResponse(BatchCreate):
     batch_id: int
+
+
+class BatchInventoryResponse(BatchResponse):
+    type: str
+    name: str
+    quantity: int
+    supplier_name: str

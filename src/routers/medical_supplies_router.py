@@ -5,7 +5,7 @@ from src.schemas.medical_consumable_schema import MedicalConsumableResponse, Med
 from src.dependency import get_current_user, get_db
 from src.services import medical_supplies_service
 
-router = APIRouter(prefix="/medical_supplies", tags=["Vaccine"])
+router = APIRouter(prefix="/medical_supplies", tags=["MedicalConsumable"])
 
 @router.get("/count", response_model=MedicalSuppliesCount, dependencies=[Depends(get_current_user)])
 def get_medical_supplies_count(db: Session = Depends(get_db)) -> MedicalSuppliesCount:
