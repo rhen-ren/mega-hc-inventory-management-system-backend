@@ -42,8 +42,10 @@ The API is available at <http://127.0.0.1:8000>; interactive API documentation i
 
 ## Try the packaged app
 
-Run `dist\launch_app.exe` to open the packaged desktop launcher. In this checkout, `executable\` contains the launcher's Python source (`launch_app.py`); the packaged `.exe` is in `dist\`. The launcher opens the hosted application and does not start the local API or use your local database.
-
+Download the latest packaged application from GitHub Releases – Launcher v2.
+Alternatively, if you've already cloned the repository, run dist\launch_app.exe to open the packaged desktop launcher.
+In this checkout, executable\ contains the launcher's Python source (launch_app.py); the packaged .exe is in dist\.
+The launcher opens the hosted application and does not start the local API or use your local database.
 The executable is unsigned, so Windows may show a security or SmartScreen warning. Only run it if you trust its source.
 
 ## Configure a database
