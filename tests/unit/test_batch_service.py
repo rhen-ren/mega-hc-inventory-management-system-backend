@@ -43,7 +43,7 @@ def test_create_batch():
 
     data = SimpleNamespace(supplier_id = 1, is_medical_consumable = True)
 
-    db.refresh.side_effect = lambda batch: setattr(data, "batch_id", 1)
+    db.refresh.side_effect = lambda batch: setattr(batch, "batch_id", 1)
 
     result = batch_service.create_batch(data, db)
 
