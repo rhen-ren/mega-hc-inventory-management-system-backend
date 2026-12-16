@@ -236,6 +236,10 @@ function openHistory() {
   window.open("../../history/history.html", "_self")
 }
 
+function openNonMedicalConsumables() {
+  window.open("../../nonmedc/nonmedical-consumables.html", "_self")
+}
+
 async function openOut(index) {
 
   response = await fetch(`${host}vaccines/${index}`, {

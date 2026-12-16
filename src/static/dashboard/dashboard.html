@@ -11,12 +11,12 @@
         <div class="con">
             <div class="col1">
                 <div class="ims-logo">
-                    <img src="../src/svmhc-ims.png" onclick="openDashboard()" width="70%" height="90%">
+                    <a href="dashboard.html" aria-label="Go to dashboard" style="box-sizing:border-box;display:flex;flex:0 0 160px;width:160px;justify-content:center;align-items:center;"><img style="display:block;width:160px;height:auto;" src="../src/svmhc-ims.png"></a>
                 </div>
-                <button>
+                <button onclick="openMedicalConsumables()">
                     MEDICAL CONSUMABLES
                 </button>
-                <button>
+                <button onclick="openNonMedicalConsumables()">
                     NON MEDICAL CONSUMABLES
                 </button>
                 <button onclick="openSuppliers()">
@@ -44,7 +44,7 @@
                     </div>
                     <div class="prof-button">
                         <button class="prof-but" onclick="window.location.href='../profile/profile.html'">VIEW PROFILE</button>
-                        <button class="prof-but">LOG-OUT</button>
+                        <button class="prof-but" onclick="logout()">LOG-OUT</button>
                     </div>
                 </div>
             </div>
@@ -57,28 +57,29 @@
                         <button class="action" onclick="openBatch()">Batch</button>
                     </div>
                 </div>
+                <p id="dashboard-status" role="status" aria-live="polite"></p>
 
                 <h4>SUMMARY</h4>
                 <div class="stock-levels-con">
                     <div class="tile">
                         <h5>Total Medicine & Vaccine Units</h5>
-                        <h2 id="count-medicine-vaccine">6,767</h2>
+                        <h2 id="count-medicine-vaccine">...</h2>
                     </div>
                     <div class="tile">
                         <h5>Total Medical Supplies Units</h5>
-                        <h2 id="count-med-supplies">180</h2>
+                        <h2 id="count-med-supplies">...</h2>
                     </div>
                     <div class="tile">
                         <h5>Total Office Supplies Units</h5>
-                        <h2 id="count-office-supplies">8</h2>
+                        <h2 id="count-office-supplies">...</h2>
                     </div>
                     <div class="tile">
                         <h5>Total Furniture / Device / Equipment</h5>
-                        <h2 id="count-furn-devi-equi">10</h2>
+                        <h2 id="count-furn-devi-equi">...</h2>
                     </div>
                     <div class="tile">
                         <h5>Users</h5>
-                        <h2 id="count-user">10</h2>
+                        <h2 id="count-user">...</h2>
                     </div>
                 </div>
 
@@ -86,11 +87,11 @@
                 <div class="stock-levels-con">
                     <div class="tile">
                         <h5>IN</h5>
-                        <h2 id="count-in">180</h2>
+                        <h2 id="count-in">...</h2>
                     </div>
                     <div class="tile">
                         <h5>OUT</h5>
-                        <h2 id="count-out">280</h2>
+                        <h2 id="count-out">...</h2>
                     </div>
                 </div>
 
@@ -98,23 +99,23 @@
                 <div class="stock-levels-con">
                     <div class="tile">
                         <h5>Batches in Stock</h5>
-                        <h2 id="count-batches-in-stock">6,500</h2>
+                        <h2 id="count-batches-in-stock">...</h2>
                     </div>
                     <div class="tile">
                         <h5>Batches expiring in 90 days</h5>
-                        <h2 id="count-batches-expiring-90">1,257</h2>
+                        <h2 id="count-batches-expiring-90">...</h2>
                     </div>
                     <div class="tile">
                         <h5>Expired Batches</h5>
-                        <h2 id="count-batches-expired">250</h2>
+                        <h2 id="count-batches-expired">...</h2>
                     </div>
                     <div class="tile">
                         <h5>Units at Risk</h5>
-                        <h2 id="count-units-risk">987</h2>
+                        <h2 id="count-units-risk">...</h2>
                     </div>
                     <div class="tile">
                         <h5>Depleted Batches</h5>
-                        <h2 id="count-depleted">17</h2>
+                        <h2 id="count-depleted">...</h2>
                     </div>
                 </div>
 
@@ -122,19 +123,19 @@
                 <div class="stock-levels-con">
                     <div class="tile">
                         <h5>Total Assets</h5>
-                        <h2 id="count-assets">198</h2>
+                        <h2 id="count-assets">...</h2>
                     </div>
                     <div class="tile">
                         <h5>Batches Received</h5>
-                        <h2 id="count-batches">57</h2>
+                        <h2 id="count-batches">...</h2>
                     </div>
                     <div class="tile">
                         <h5>Needs Replacement</h5>
-                        <h2 id="count-replacement">102</h2>
+                        <h2 id="count-replacement">...</h2>
                     </div>
                     <div class="tile">
                         <h5>Assets in Good Condition</h5>
-                        <h2 id="count-good">96</h2>
+                        <h2 id="count-good">...</h2>
                     </div>
                 </div>
 
@@ -142,15 +143,15 @@
                 <div class="stock-levels-con">
                     <div class="tile">
                         <h5>Super Admin:</h5>
-                        <h2 id="count-super-admin">6</h2>
+                        <h2 id="count-super-admin">...</h2>
                     </div>
                     <div class="tile">
                         <h5>Inventory Personnel:</h5>
-                        <h2 id="count-inventory-personnel">2</h2>
+                        <h2 id="count-inventory-personnel">...</h2>
                     </div>
                     <div class="tile">
                         <h5>Disabled Accounts:</h5>
-                        <h2 id="count-disabled">1</h2>
+                        <h2 id="count-disabled">...</h2>
                     </div>
                 </div>
                 

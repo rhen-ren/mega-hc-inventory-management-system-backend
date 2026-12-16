@@ -11,25 +11,25 @@
         <div class="con">
             <div class="col1">
                 <div class="ims-logo">
-                    <img src="../src/svmhc-ims.png" width="70%" height="90%">
+                    <a href="../dashboard/dashboard.html" aria-label="Go to dashboard" style="box-sizing:border-box;display:flex;flex:0 0 160px;width:160px;justify-content:center;align-items:center;"><img style="display:block;width:160px;height:auto;" src="../src/svmhc-ims.png"></a>
                 </div>
                 <button onclick="openMedicalConsumables()">
                     MEDICAL CONSUMABLES
                 </button>
-                <button class="chosenOne">
+                <button class="chosenOne" onclick="openNonMedicalConsumables()">
                     NON MEDICAL CONSUMABLES
                 </button>
-                <button>
+                <button onclick="openSuppliers()">
                     SUPPLIER
                 </button>
-                <button>
+                <button onclick="openBrand()">
                     BRANDS
                 </button>
-                <button>
-                    INVENTORY REPORTS
-                </button>
-                <button>
+                <button onclick="openHistory()">
                     HISTORY
+                </button>
+                <button onclick="openUserManagement()">
+                    USER MANAGEMENT
                 </button>
 
                 <div class="profile">
@@ -38,12 +38,12 @@
                             <img src="../src/prof-icon.jpg.png" width="60%" height="40%">
                         </div>
                         <div class="info">
-                            <p class="account-name">Bae Suzy</p>
-                            <p class="role-info">Inventory Personnel</p>
+                            <p class="account-name"></p>
+                            <p class="role-info"></p>
                         </div>
                     </div>
                     <div class="prof-button">
-                        <button class="prof-but">VIEW PROFILE</button>
+                        <button class="prof-but" onclick="window.location.href='../profile/profile.html'">VIEW PROFILE</button>
                         <button class="prof-but">LOG-OUT</button>
                     </div>
                 </div>
@@ -53,7 +53,7 @@
                 <div class="medc-options">
                     <div class="options" onclick="openEquipment()">
                         <div class="img-con" >
-                            <img src="../src/Medicalequipment.png" width= 60%">
+                            <img src="../src/Medicalequipment.png" width="60%">
                         </div>
                         <p class="opt-title">MEDICAL EQUIPMENT</p>
                     </div>
@@ -69,8 +69,8 @@
                         </div>
                         <p class="opt-title">ELECTRONIC<br>DEVICES</p>
                     </div>
-                    <div class="options">
-                        <div class="img-con" onclick="openOfficeSupplies()">
+                    <div class="options" onclick="openOfficeSupplies()">
+                        <div class="img-con">
                             <img src="../src/officesupplies.png" width="60%">
                         </div>
                         <p class="opt-title">OFFICE SUPPLIES</p>

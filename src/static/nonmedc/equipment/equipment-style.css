@@ -29,6 +29,7 @@ body{
     justify-content: center;
     align-items: center;
     padding-bottom: 5%;
+    height: 120px;
 }
 
 button{
@@ -157,15 +158,23 @@ td{
     font-size: 14px;
     border-bottom: 2px solid black;
 }
-.pages{
+.pages {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 1%
+    flex-wrap: wrap;
+    gap: 1%;
+    height: 50px;
 }
-.pages button{
+
+.pages button {
     width: 3%;
     padding: 1%;
+    margin-top: 0;
+}
+
+.pages button.active {
+    background-color: #f7c515;
 }
 
 h3{
@@ -423,4 +432,9 @@ textarea{
     margin-top: 0;
     padding-top: 8px;
     padding-bottom: 8px;
+}
+
+.equipment_table {
+    height: 80%;
+    overflow-y: auto;
 }

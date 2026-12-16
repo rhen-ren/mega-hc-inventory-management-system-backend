@@ -34,6 +34,10 @@ async function get_histories(page, limit) {
 
 async function renderHistory() {
 
+  const container = document.getElementById("history_table");
+
+  container.scrollTop = container.scrollHeight;
+
   const firstName = sessionStorage.getItem("user_first_name") ?? "";
   const userRole = sessionStorage.getItem("user_role") ?? "";
 
@@ -181,6 +185,10 @@ function openDashboard() {
 
 function openMedicalConsumables() {
   window.open("../medc/medical-consumables.html", "_self")
+}
+
+function openNonMedicalConsumables() {
+  window.open("../nonmedc/nonmedical-consumables.html", "_self")
 }
 
 

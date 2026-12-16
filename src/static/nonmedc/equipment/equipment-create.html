@@ -5,13 +5,14 @@
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <script src="equipment.js" defer></script>
+        <script src="equipment_create.js" defer></script>
         <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;800&display=swap" rel="stylesheet">
     </head>
     <body>
         <div class="con">
             <div class="col1">
                 <div class="ims-logo">
-                    <img src="../../src/svmhc-ims.png" width="70%" height="90%">
+                    <a href="../../dashboard/dashboard.html" aria-label="Go to dashboard" style="box-sizing:border-box;display:flex;flex:0 0 160px;width:160px;justify-content:center;align-items:center;"><img style="display:block;width:160px;height:auto;" src="../../src/svmhc-ims.png"></a>
                 </div>
                 <button onclick="openMedicalConsumables()">
                     MEDICAL CONSUMABLES
@@ -25,11 +26,11 @@
                 <button onclick="openBrand()">
                     BRANDS
                 </button>
-                <button>
-                    INVENTORY REPORTS
-                </button>
-                <button>
+                <button onclick="openHistory()">
                     HISTORY
+                </button>
+                <button onclick="openUserManagement()">
+                    USER MANAGEMENT
                 </button>
 
                 <div class="profile">
@@ -38,12 +39,12 @@
                             <img src="../../src/prof-icon.jpg.png" width="60%" height="40%">
                         </div>
                         <div class="info">
-                            <p class="account-name">Bae Suzy</p>
-                            <p class="role-info">Inventory Personnel</p>
+                            <p class="account-name"></p>
+                            <p class="role-info"></p>
                         </div>
                     </div>
                     <div class="prof-button">
-                        <button class="prof-but">VIEW PROFILE</button>
+                        <button class="prof-but" onclick="window.location.href='../../profile/profile.html'">VIEW PROFILE</button>
                         <button class="prof-but">LOG-OUT</button>
                     </div>
                 </div>
@@ -55,22 +56,13 @@
                 <hr>
                 <div class="fieldparent">
                     <div class="c1">
-                        <div class="fieldcol1">
-                            <div class="gfieldcol1">
-                                <label>BATCH ID: </label>
-                            </div>
-                            <div class="gfieldcol2">
-                                <input disabled type="text" id="batch_id">
-                            </div>
-                        </div>
                         <div class="fieldcol2">
                             <div class="gfieldcol1">
                                 <label>SUPPLIER: </label>
                             </div>
                             <div class="gfieldcol2">
-                                <select id="supplier_id">
-                                    <option value="1">1 - ABC Supplies Inc. - Juan Dela Cruz</option>
-                                    <option value="2">2 - AAA Supplies Inc. - Lee Ji Eun</option>
+                                <select id="supplier_id" onchange="updateSubmitState()">
+                                    <option value="">Select supplier</option>
                                 </select>
                             </div>
                         </div>
@@ -104,7 +96,7 @@
                                 <label>EQUIPMENT NAME: </label>
                             </div>
                             <div class="gfieldcol2">
-                                <input type="text" id="medical_equipment_name" oninput="onFieldInput()">
+                                <input type="text" id="medical_equipment_name" maxlength="250" oninput="onFieldInput()">
                             </div>
                         </div>
                         <div class="fieldcol1">
@@ -129,7 +121,7 @@
                                 <label>MODEL: </label>
                             </div>
                             <div class="gfieldcol2">
-                                <input type="text" id="model" oninput="onFieldInput()">
+                                <input type="text" id="model" maxlength="250" oninput="onFieldInput()">
                             </div>
                         </div>
                         <div class="fieldcol1">
@@ -137,7 +129,7 @@
                                 <label>SERIAL NUMBER: </label>
                             </div>
                             <div class="gfieldcol2">
-                                 <input type="text" id="serial_number" oninput="onFieldInput()">
+                                 <input type="text" id="serial_number" maxlength="250" oninput="onFieldInput()">
                             </div>
                         </div>
                         <div class="fieldcol1 furn-share">
@@ -145,7 +137,7 @@
                                 <input type="checkbox" id="share_all" onchange="toggleShare()">
                             </div>
                             <div class="gfieldcol2">
-                                <label for="share_all">Use this information for all furniture in this batch</label>
+                                <label for="share_all">Use this information for all medical equipment in this batch</label>
                             </div>
                         </div>
                     </div>
@@ -158,7 +150,7 @@
 
                 <div class="buttons">
                     <button class="cancel" onclick="goBack()">CANCEL</button>
-                    <button class="submit furn-submit" onclick="submitFurniture()">SUBMIT</button>
+                    <button class="submit furn-submit" onclick="submitEquipment()">SUBMIT</button>
                 </div>
             </div>
         </div>

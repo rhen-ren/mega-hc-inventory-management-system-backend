@@ -25,6 +25,7 @@ body{
     justify-content: center;
     align-items: center;
     padding-bottom: 5%;
+    height: 120px;
 }
 
 button{
@@ -165,6 +166,17 @@ td{
     gap: 12px;
 }
 
+.ims-logo img{
+    cursor: pointer;
+}
+
+#dashboard-status{
+    min-height: 18px;
+    margin: 0;
+    color: #a32626;
+    font-size: 13px;
+}
+
 .tile{
     min-width: 0;
     box-sizing: border-box;
@@ -183,4 +195,44 @@ td{
     margin: 0;
     font-size: 26px;
     text-align: center;
+}
+
+@media (max-width: 1000px){
+    .stock-levels-con{
+        grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    }
+}
+
+@media (max-width: 640px){
+    .con{
+        display: block;
+        height: auto;
+        min-height: 100vh;
+    }
+
+    .col1{
+        padding: 12px;
+    }
+
+    .col1 > button{
+        width: 49%;
+        margin-top: 8px;
+    }
+
+    .profile{
+        padding: 12px 4%;
+    }
+
+    .col2{
+        height: auto;
+        min-height: 100vh;
+    }
+
+    .col2 .header{
+        gap: 12px;
+    }
+
+    .action, .action:hover{
+        width: auto;
+    }
 }

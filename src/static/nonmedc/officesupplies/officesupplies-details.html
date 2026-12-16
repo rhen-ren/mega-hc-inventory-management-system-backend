@@ -11,7 +11,7 @@
         <div class="con">
             <div class="col1">
                 <div class="ims-logo">
-                    <img src="../../src/svmhc-ims.png" width="70%" height="90%">
+                    <a href="../../dashboard/dashboard.html" aria-label="Go to dashboard" style="box-sizing:border-box;display:flex;flex:0 0 160px;width:160px;justify-content:center;align-items:center;"><img style="display:block;width:160px;height:auto;" src="../../src/svmhc-ims.png"></a>
                 </div>
                 <button onclick="openMedicalConsumables()">
                     MEDICAL CONSUMABLES
@@ -25,11 +25,11 @@
                 <button onclick="openBrand()">
                     BRANDS
                 </button>
-                <button>
-                    INVENTORY REPORTS
-                </button>
-                <button>
+                <button onclick="openHistory()">
                     HISTORY
+                </button>
+                <button onclick="openUserManagement()">
+                    USER MANAGEMENT
                 </button>
 
                 <div class="profile">
@@ -38,12 +38,12 @@
                             <img src="../../src/prof-icon.jpg.png" width="60%" height="40%">
                         </div>
                         <div class="info">
-                            <p class="account-name">Bae Suzy</p>
-                            <p class="role-info">Inventory Personnel</p>
+                            <p class="account-name"></p>
+                            <p class="role-info"></p>
                         </div>
                     </div>
                     <div class="prof-button">
-                        <button class="prof-but">VIEW PROFILE</button>
+                        <button class="prof-but" onclick="window.location.href='../../profile/profile.html'">VIEW PROFILE</button>
                         <button class="prof-but">LOG-OUT</button>
                     </div>
                 </div>
@@ -61,6 +61,14 @@
                             </div>
                             <div class="gfieldcol2">
                                 <p class="detail" id="batch_id"></p>
+                            </div>
+                        </div>
+                        <div class="fieldcol1">
+                            <div class="gfieldcol1">
+                                <label>OFFICE SUPPLY ID: </label>
+                            </div>
+                            <div class="gfieldcol2">
+                                <p class="detail" id="office_supplies_id"></p>
                             </div>
                         </div>
                         <div class="fieldcol2">
@@ -92,7 +100,7 @@
                         </div>
                         <div class="fieldcol2">
                             <div class="gfieldcol1">
-                                <label>Quantity: </label>
+                                <label>QUANTITY: </label>
                             </div>
                             <div class="gfieldcol2">
                                 <p class="detail" id="quantity"></p>
@@ -100,7 +108,7 @@
                         </div>
                         <div class="fieldcol2">
                             <div class="gfieldcol1">
-                                <label>Description: </label>
+                                <label>DESCRIPTION: </label>
                             </div>
                             <div class="gfieldcol2">
                                 <p class="detail" id="description"></p>
