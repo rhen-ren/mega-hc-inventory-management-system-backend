@@ -137,14 +137,15 @@ function change_page(page) {
 
 // change roles
 function openRole(index) {
-  const u = JSON.parse(sessionStorage.getItem("current_user"));
+  const users = JSON.parse(sessionStorage.getItem("current_user"));
+  const user = users[index];
 
   document.querySelector(".role-gui-name").textContent =
-    u.first_name + " " + u.last_name + " (Employee No. " + u.employee_number + ")";
+    user.first_name + " " + user.last_name + " (Employee No. " + user.employee_number + ")";
   document.querySelector(".role-gui-current").textContent =
-    "Current role: " + u.role;
+    "Current role: " + user.role.role;
 
-  document.querySelector(".role-gui-select").value = u.role_id;
+  document.querySelector(".role-gui-select").value = user.role_id;
 
   document.querySelector(".role-gui-save").onclick = function () {
     saveRole(index);
@@ -159,23 +160,23 @@ function closeRole() {
 // save role to db
 async function saveRole(index) {
   const select = document.querySelector(".role-gui-select");
-  const u = JSON.parse(sessionStorage.getItem("current_user"))[0];
+  const user = JSON.parse(sessionStorage.getItem("current_user"))[index];
 
 
-  response = await fetch(`${host}users/${u.user_id}`, {
+  const response = await fetch(`${host}users/${user.user_id}`, {
     method: "PATCH",
     credentials: "include",
     headers: {
       "Content-Type": "application/json"
     },
     body: JSON.stringify({
-      first_name: u.first_name,
-      middle_name: u.middle_name,
-      last_name: u.last_name,
-      suffix: u.suffix,
-      birthdate: u.birthdate,
-      phone_number: u.phone_number,
-      email_address: u.email_address,
+      first_name: user.first_name,
+      middle_name: user.middle_name,
+      last_name: user.last_name,
+      suffix: user.suffix,
+      birthdate: user.birthdate,
+      phone_number: user.phone_number,
+      email_address: user.email_address,
       role_id: select.value
 
     })

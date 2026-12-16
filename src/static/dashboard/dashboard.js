@@ -90,24 +90,6 @@ function openHistory() {
   window.location.href = "../history/history.html";
 }
 
-async function logout() {
-  try {
-    const response = await fetch(`${host}users/logout`, {
-      method: "POST",
-      credentials: "include",
-    });
-    if (!response.ok) {
-      throw new Error(`Logout request failed (${response.status}).`);
-    }
-
-    sessionStorage.clear();
-    window.location.href = "../login/login.html";
-  } catch (error) {
-    console.error("Failed to log out:", error);
-    alert("Unable to log out. Please try again.");
-  }
-}
-
 window.addEventListener("DOMContentLoaded", () => {
   populateUserProfile();
   loadDashboard();
