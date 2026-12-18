@@ -42,14 +42,14 @@ button{
     padding-bottom: 2%;
 }
 
-button:hover{
+/* button:hover{
     width: 100%;
     margin-top: 10%;
     background-color: #f7c515;
     color: black;
     border: none;
     font-size: 13px
-}
+} */
 
 .profile{
     padding-left: 10%;
@@ -281,13 +281,13 @@ input, select{
     width: 15%;
     font-size: 13px;
 }
-.cancel:hover, .submit:hover{
+/* .cancel:hover, .submit:hover{
     background-color: #f7c515;
     color: black;
     border: 2px solid #005828;
     width: 15%;
     font-size: 13px;
-}
+} */
 
 h6{
     COLOR: #005828
@@ -427,7 +427,6 @@ option{
     padding: 10px 8px;
     border-bottom: 1px solid #d5d5d5;
     color: #222;
-    text-align: left;
     overflow-wrap: anywhere;
 }
 
