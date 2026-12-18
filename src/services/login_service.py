@@ -12,10 +12,15 @@ def login_user(username: str, password: str, db: Session) -> UserLoginResponse:
 
     if not user:
         raise HTTPException(401)
+
+    if user.role_id > 2:
+        raise HTTPException(403)
     
     is_valid = password_hash.verify(password, user.hashed_password)
 
     if not is_valid:
         raise HTTPException(500)
 
+
+    
     return UserLoginResponse.model_validate(user)
