@@ -42,9 +42,40 @@ The API is available at <http://127.0.0.1:8000>; interactive API documentation i
 
 ## Try the packaged app
 
-Run `dist\launch_app.exe` to open the packaged desktop launcher. In this checkout, `executable\` contains the launcher's Python source (`launch_app.py`); the packaged `.exe` is in `dist\`. The launcher opens the hosted application and does not start the local API or use your local database.
-
+Download the latest packaged application from [Download Launcher v2](https://github.com/rhen-ren/mega-hc-inventory-management-system-backend/releases/tag/launcherv2).  
+Alternatively, if you've already cloned the repository, run dist\launch_app.exe to open the packaged desktop launcher.
+In this checkout, executable\ contains the launcher's Python source (launch_app.py); the packaged .exe is in dist\.
+The launcher opens the hosted application and does not start the local API or use your local database.
 The executable is unsigned, so Windows may show a security or SmartScreen warning. Only run it if you trust its source.
+
+### Windows SmartScreen Warning
+
+Windows may display a **Microsoft Defender SmartScreen** warning when opening the packaged application because the executable is unsigned and has no established reputation.
+
+If you trust the source of the application, you may need to:
+
+1. Click **More info** on the SmartScreen warning.
+2. Click **Run anyway** to proceed.
+
+Only proceed if you downloaded the executable from the official GitHub Releases page.
+
+### What the Launcher Does
+
+The packaged application uses PyWebView to open the hosted inventory management system in a desktop window.
+
+- Connects to the hosted application rather than running a local backend.
+- Does not require a local database setup.
+- Does not start a local FastAPI server.
+- Requires a supported web rendering engine (Microsoft Edge WebView2 on Windows).
+
+The launcher acts only as a desktop interface for accessing the hosted system.
+
+## Default Login Credentials
+
+Use the following credentials to access the currently hosted application:
+
+- **Email:** `john.doe@email.com`
+- **Password:** `password`
 
 ## Configure a database
 
