@@ -412,4 +412,74 @@ option{
 .history_table {
     height: 80%;
     overflow-y: auto;
+    max-height: calc(100vh - 180px);
+    overflow: auto;
+}
+
+.history_table table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.history_table th,
+.history_table td {
+    padding: 10px 8px;
+    border-bottom: 1px solid #d5d5d5;
+    color: #222;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.history_table th {
+    position: sticky;
+    top: 0;
+    background: #005828;
+    color: white;
+}
+
+.pages {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1%;
+    height: 50px;
+    padding-top: 16px;
+}
+
+.pages button {
+    width: 3%;
+    padding: 1%;
+    margin-top: 0;
+}
+
+.pages button.active {
+    background: #f7c515;
+}
+
+.pages button:hover {
+    width: 3%;
+    margin-top: 0;
+    background: #f7c515;
+    color: black;
+}
+
+.history-revert {
+    width: auto;
+    margin: 0;
+    padding: 8px 12px;
+    background: #005828;
+    color: white;
+    cursor: pointer;
+}
+
+.history-revert:hover {
+    margin: 0;
+    background: #f7c515;
+    color: black;
+}
+
+.pages button:disabled {
+    cursor: default;
 }
