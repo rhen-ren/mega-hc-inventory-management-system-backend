@@ -126,6 +126,18 @@ async function saveProfile() {
 
   if (response.ok) {
     alert("Profile updated successfully.");
+    current_user = JSON.parse(sessionStorage.getItem("current_user"));
+    const firstName = sessionStorage.getItem(current_user.firstName) ?? "";
+    const userRole = sessionStorage.getItem(current_user.userRole) ?? "";
+
+    for (const el of document.getElementsByClassName("account-name")) {
+      el.textContent = firstName;
+    }
+
+    for (const el of document.getElementsByClassName("role-info")) {
+      el.textContent = userRole;
+    }
+
     openProfile();
 
   }
