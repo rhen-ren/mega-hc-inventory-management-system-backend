@@ -451,3 +451,10 @@ option{
     margin-top: 0;
     margin-bottom: 0;
 }
+
+button:disabled,
+button:disabled:hover {
+    background-color: #808080;
+    color: #ffffff;
+    cursor: not-allowed;
+}

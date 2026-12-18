@@ -137,3 +137,10 @@ button {
         background: #005828;
     }
 }
+
+button:disabled,
+button:disabled:hover {
+    background-color: #808080;
+    color: #ffffff;
+    cursor: not-allowed;
+}

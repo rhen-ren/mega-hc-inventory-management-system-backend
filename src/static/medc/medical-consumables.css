@@ -130,3 +130,10 @@ h1{
     background-color: #f7c515;
     color: black;
 }
+
+button:disabled,
+button:disabled:hover {
+    background-color: #808080;
+    color: #ffffff;
+    cursor: not-allowed;
+}

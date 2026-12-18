@@ -42,14 +42,14 @@ button{
     padding-bottom: 2%;
 }
 
-/* button:hover{
+button:hover{
     width: 100%;
     margin-top: 10%;
     background-color: #f7c515;
     color: black;
     border: none;
     font-size: 13px
-} */
+}
 
 .profile{
     padding-left: 10%;
@@ -481,4 +481,11 @@ option{
 
 .pages button:disabled {
     cursor: default;
+}
+
+button:disabled,
+button:disabled:hover {
+    background-color: #808080;
+    color: #ffffff;
+    cursor: not-allowed;
 }

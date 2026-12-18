@@ -23,6 +23,12 @@ async function authentication(){
     )
   });
 
+  if (response.status === 403)
+  {
+    alert("Access Denied: Account Disabled")
+    return;
+    sessionStorage.clear();
+  }
   if (!response.ok) {
     alert("Wrong Password or Username");
     return;
