@@ -143,8 +143,7 @@ a{
     background-color: #005828;
 
 }
-/* 
-a:hover{
+a:not(.ims-logo):hover {
     color: black;
     padding: 5%;
     padding-left: 10%;
@@ -152,7 +151,7 @@ a:hover{
     text-decoration: none;
     background-color: #f7c515;
 
-} */
+}
 
 td{
     text-align: center;
