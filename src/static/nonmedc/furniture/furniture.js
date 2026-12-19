@@ -473,6 +473,13 @@ function buildNewFurniture() {
 async function submitFurniture() {
   readPage();
 
+  const supplierSelect = getCreateSupplierSelect();
+  if (!supplierSelect || !supplierSelect.value) {
+    document.querySelector(".create-error").textContent = "Please select a supplier.";
+    supplierSelect?.focus();
+    return;
+  }
+
   for (let i = 0; i < drafts.length; i++) {
     if (!isComplete(drafts[i])) {
       currentPage = i;

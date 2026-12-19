@@ -40,8 +40,13 @@ window.addEventListener("DOMContentLoaded", async () => {
   document.getElementById("description").value = f.description;
 });
 
-async function save_edit() {
+async function updateFurniture() {
   const furnitureId = new URLSearchParams(window.location.search).get("id");
+  if (!furnitureId) {
+    alert("Furniture not found.");
+    return;
+  }
+
   const supplierSelect = document.getElementById("supplier_id");
   const supplierValue = supplierSelect ? supplierSelect.value : "";
 
@@ -56,7 +61,7 @@ async function save_edit() {
   }
 
   try {
-    const response = await fetch(`${host}furnitures/${furnitureId}`, {
+    const response = await fetch(`${host}furnitures/${encodeURIComponent(furnitureId)}`, {
       method: "PATCH",
       credentials: "include",
       headers: {
@@ -77,7 +82,7 @@ async function save_edit() {
       alert("Furniture Information Updated");
       window.location.href = "furniture.html";
     } else {
-      alert("Invalid Input");
+      throw new Error(`Furniture update request failed (${response.status}).`);
     }
   } catch (error) {
     console.error("Failed to update furniture:", error);
