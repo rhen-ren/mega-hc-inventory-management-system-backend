@@ -69,8 +69,7 @@ def create_furniture(data: list[NonMedicalConsumableCreate], db: Session) -> dic
                 furniture_name = i.furniture.furniture_name,
                 description = i.furniture.description,
                 condition = i.furniture.condition,
-                location = i.furniture.location,
-                batch_id = new_batch.batch_id
+                location = i.furniture.location
             )
             db.add(new_furniture)
 
@@ -90,18 +89,33 @@ def create_furniture(data: list[NonMedicalConsumableCreate], db: Session) -> dic
 
 def update_furniture(furniture_id: int,data: NonMedicalConsumableCreate, db: Session):
     try:
-        current_furniture: Furniture = db.execute(select(Furniture).join(Furniture.non_medical_consumable).where(Furniture.furniture_id == furniture_id)).scalars().one()
-        batch: Batch = db.get(Batch, current_furniture.non_medical_consumable.batch_id)
+        current_furniture: Furniture | None = db.execute(
+            select(Furniture)
+            .join(Furniture.non_medical_consumable)
+            .where(Furniture.furniture_id == furniture_id)
+        ).scalars().first()
+        if current_furniture is None:
+            raise HTTPException(status_code=404, detail="Furniture not found")
+        if data.furniture is None:
+            raise HTTPException(status_code=400, detail="Furniture data is required")
+
+        batch: Batch | None = db.get(Batch, current_furniture.non_medical_consumable.batch_id)
+        if batch is None:
+            raise HTTPException(status_code=404, detail="Furniture batch not found")
 
         current_furniture.furniture_name = data.furniture.furniture_name
         current_furniture.description = data.furniture.description
         current_furniture.condition = data.furniture.condition
         current_furniture.location = data.furniture.location
-        batch.supplier_id = data.supplier_id
+        if data.supplier_id is not None:
+            batch.supplier_id = data.supplier_id
 
         db.commit()
 
         return FurnitureResponse.model_validate(current_furniture)
+    except HTTPException:
+        db.rollback()
+        raise
     except Exception as e:
         db.rollback()
         print(type(e).__name__, str(e))
